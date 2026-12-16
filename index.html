@@ -45,8 +45,8 @@ button,input,select,textarea{font:inherit;color:inherit}
   box-shadow:0 0 0 1px rgba(246,219,136,.22),0 18px 45px rgba(0,0,0,.75)
 }
 .logo-frame{
-  width:168px;height:168px;margin:0 auto 12px;
-  border-radius:18px;
+  width:210px;height:140px;margin:0 auto 12px;
+  border-radius:16px;
   border:2px solid var(--a2);
   background:#090704;
   display:flex;align-items:center;justify-content:center;
@@ -55,7 +55,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 }
 .logo-frame img,.logo-frame svg{width:100%;height:100%;object-fit:contain;display:block}
 .mini-logo{
-  width:46px;height:46px;border-radius:10px;
+  width:60px;height:40px;border-radius:9px;
   border:1.5px solid var(--a2);
   background:#090704;
   display:flex;align-items:center;justify-content:center;
@@ -204,7 +204,7 @@ button,input,select,textarea{font:inherit;color:inherit}
   <div id="toast" class="ts h"></div>
 
   <section class="bx" style="text-align:center;border-color:var(--a2)">
-    <div id="bannerLogoBox" class="logo-frame" style="width:152px;height:152px;margin-bottom:8px"></div>
+    <div id="bannerLogoBox" class="logo-frame" style="width:210px;height:140px;margin-bottom:8px"></div>
     <div id="crestBadge" class="crest">Antique Sialkot Heritage</div>
     <div style="font-size:13px;font-weight:800;color:var(--a2);letter-spacing:.4px" dir="ltr">Welcome to Sialkot Global Mart</div>
     <h1 id="heroTitle" style="font-size:19px;font-weight:800;color:var(--a2);margin-top:2px">Sialkot Global Mart</h1>
@@ -333,8 +333,8 @@ button,input,select,textarea{font:inherit;color:inherit}
       <label class="l">اپنی آئٹمز کے لیے واٹس ایپ نمبر</label>
       <input id="admWa" dir="ltr" class="f" value="923216188143">
 
-      <label class="l">کسٹم لوگو تصویر کا لنک (./logo.jpg یا https://...)</label>
-      <input id="admLogoUrl" dir="ltr" class="f" placeholder="./logo.jpg">
+      <label class="l">کسٹم لوگو تصویر کا لنک (اختیاری)</label>
+      <input id="admLogoUrl" dir="ltr" class="f" placeholder="خالی چھوڑیں تو بلٹ-ان لوگو رہے گا">
 
       <label class="l">پیمنٹ ہدایت (گاہک کو آرڈر کے وقت نظر آئے گی)</label>
       <textarea id="admPayText" rows="2" class="f">پہلے پیمنٹ بھیجیں (آرڈر کوڈ کے ساتھ) اور رسید متعلقہ سیلر کے واٹس ایپ پر بھیجیں؛ پیمنٹ کنفرم ہونے کے بعد ہی آگے کارروائی ہوگی۔</textarea>
@@ -390,38 +390,37 @@ button,input,select,textarea{font:inherit;color:inherit}
 (function(){
 var $=function(id){return document.getElementById(id);};
 
-var EMBLEM_SVG='<svg viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">'+
+var EMBLEM_SVG='<svg viewBox="0 0 210 140" fill="none" xmlns="http://www.w3.org/2000/svg">'+
   '<defs>'+
-    '<linearGradient id="goldG" x1="20" y1="10" x2="140" y2="145" gradientUnits="userSpaceOnUse">'+
-      '<stop offset="0%" stop-color="#fff0b8"/>'+
-      '<stop offset="45%" stop-color="#d4af37"/>'+
-      '<stop offset="100%" stop-color="#8b6514"/>'+
+    '<linearGradient id="goldGrad" x1="25" y1="8" x2="185" y2="128" gradientUnits="userSpaceOnUse">'+
+      '<stop offset="0%" stop-color="#fff1bd"/>'+
+      '<stop offset="48%" stop-color="#d4af37"/>'+
+      '<stop offset="100%" stop-color="#855e10"/>'+
     '</linearGradient>'+
-    '<linearGradient id="ribG" x1="20" y1="110" x2="140" y2="132" gradientUnits="userSpaceOnUse">'+
-      '<stop offset="0%" stop-color="#7c1212"/>'+
+    '<linearGradient id="crimsonGrad" x1="40" y1="62" x2="170" y2="78" gradientUnits="userSpaceOnUse">'+
+      '<stop offset="0%" stop-color="#781111"/>'+
       '<stop offset="50%" stop-color="#b91c1c"/>'+
-      '<stop offset="100%" stop-color="#6e0e0e"/>'+
+      '<stop offset="100%" stop-color="#680d0d"/>'+
     '</linearGradient>'+
   '</defs>'+
-  '<path d="M56 31L61 14L71 23L80 11L89 23L99 14L104 31Z" fill="url(#goldG)" stroke="#f6db88" stroke-width="1.6" stroke-linejoin="round"/>'+
-  '<rect x="55" y="30" width="50" height="6" rx="2" fill="url(#goldG)" stroke="#fff0b8" stroke-width="1"/>'+
-  '<path d="M36 112C24 88 26 56 44 38" stroke="url(#goldG)" stroke-width="2.4" stroke-linecap="round"/>'+
-  '<path d="M124 112C136 88 134 56 116 38" stroke="url(#goldG)" stroke-width="2.4" stroke-linecap="round"/>'+
-  '<circle cx="80" cy="76" r="34" fill="#171108" stroke="url(#goldG)" stroke-width="2.6"/>'+
-  '<circle cx="80" cy="76" r="29" stroke="#d4af37" stroke-width="1" stroke-dasharray="2.5 2"/>'+
-  '<ellipse cx="80" cy="76" rx="16" ry="33" stroke="#d4af37" stroke-width="1.2"/>'+
-  '<line x1="46" y1="76" x2="114" y2="76" stroke="#d4af37" stroke-width="1.2"/>'+
-  '<path d="M52 62Q80 68 108 62" stroke="#d4af37" stroke-width="1"/>'+
-  '<path d="M52 90Q80 84 108 90" stroke="#d4af37" stroke-width="1"/>'+
-  '<path d="M62 56L74 62L80 53L86 62L98 56L90 66L80 64L70 66Z" fill="url(#goldG)"/>'+
-  '<line x1="59" y1="93" x2="96" y2="62" stroke="#f6db88" stroke-width="3.2" stroke-linecap="round"/>'+
-  '<line x1="101" y1="93" x2="64" y2="62" stroke="#d4af37" stroke-width="2.6" stroke-linecap="round"/>'+
-  '<circle cx="80" cy="83" r="8.5" fill="#23190b" stroke="url(#goldG)" stroke-width="2"/>'+
-  '<path d="M72 83Q80 78 88 83M72 83Q80 88 88 83M80 74.5V91.5" stroke="#f6db88" stroke-width="1"/>'+
-  '<path d="M22 108L54 114L80 120L106 114L138 108L132 124L104 127L80 132L56 127L28 124Z" fill="url(#ribG)" stroke="url(#goldG)" stroke-width="1.5" stroke-linejoin="round"/>'+
-  '<text x="80" y="122" text-anchor="middle" fill="#fff4c8" font-size="6.8" font-weight="bold" letter-spacing=".7">HERITAGE • QUALITY • GLOBAL</text>'+
-  '<text x="80" y="143" text-anchor="middle" fill="#f6db88" font-size="9.5" font-weight="bold" letter-spacing=".9">SIALKOT GLOBAL MART</text>'+
-  '<text x="80" y="153" text-anchor="middle" fill="#d5c39a" font-size="5.6" font-style="italic">Crafted in Sialkot, Delivered Worldwide</text>'+
+  '<circle cx="105" cy="38" r="24" stroke="url(#goldGrad)" stroke-width="2" fill="#171108"/>'+
+  '<ellipse cx="105" cy="38" rx="11" ry="24" stroke="#d4af37" stroke-width="1.1"/>'+
+  '<line x1="81" y1="38" x2="129" y2="38" stroke="#d4af37" stroke-width="1.1"/>'+
+  '<path d="M84 26Q105 31 126 26" stroke="#d4af37" stroke-width=".9"/>'+
+  '<path d="M84 50Q105 45 126 50" stroke="#d4af37" stroke-width=".9"/>'+
+  '<path d="M72 58C63 44 65 24 78 14" stroke="url(#goldGrad)" stroke-width="2" stroke-linecap="round"/>'+
+  '<path d="M138 58C147 44 145 24 132 14" stroke="url(#goldGrad)" stroke-width="2" stroke-linecap="round"/>'+
+  '<path d="M78 33L96 39L105 29L114 39L132 33L120 43L105 41L90 43Z" fill="url(#goldGrad)"/>'+
+  '<line x1="86" y1="53" x2="122" y2="28" stroke="#f6db88" stroke-width="2.4" stroke-linecap="round"/>'+
+  '<line x1="124" y1="53" x2="88" y2="28" stroke="#d4af37" stroke-width="2" stroke-linecap="round"/>'+
+  '<circle cx="105" cy="48" r="6.5" fill="#23190b" stroke="url(#goldGrad)" stroke-width="1.7"/>'+
+  '<path d="M64 56L105 63L146 56L140 69L105 74L70 69Z" fill="url(#crimsonGrad)" stroke="url(#goldGrad)" stroke-width="1.3" stroke-linejoin="round"/>'+
+  '<text x="105" y="67" text-anchor="middle" fill="#fff6d6" font-size="6.2" font-weight="bold" letter-spacing=".5">HERITAGE • QUALITY • GLOBAL</text>'+
+  '<text x="105" y="92" text-anchor="middle" fill="url(#goldGrad)" font-size="13.5" font-weight="bold" letter-spacing="1.2">SIALKOT</text>'+
+  '<text x="105" y="109" text-anchor="middle" fill="url(#goldGrad)" font-size="14.5" font-weight="bold" letter-spacing="1.1">GLOBAL MART</text>'+
+  '<line x1="42" y1="115" x2="168" y2="115" stroke="#8a6828" stroke-width=".9"/>'+
+  '<text x="105" y="123" text-anchor="middle" fill="#f6db88" font-size="6.4" font-weight="bold" letter-spacing=".8">ESTD. 1943 • WORLDWIDE EXPORT</text>'+
+  '<text x="105" y="134" text-anchor="middle" fill="#d5c39a" font-size="7.4" font-style="italic">Crafted in Sialkot, Delivered Worldwide</text>'+
 '</svg>';
 
 function cleanWa(num){
@@ -435,7 +434,7 @@ function cleanWa(num){
 var D={
   wa:"923216188143",
   pin:"1234",
-  logoUrl:"./logo.jpg",
+  logoUrl:"",
   payText:"پہلے پیمنٹ بھیجیں (آرڈر کوڈ کے ساتھ) اور رسید متعلقہ سیلر کے واٹس ایپ پر بھیجیں؛ پیمنٹ کنفرم ہونے کے بعد ہی آگے کارروائی ہوگی۔",
   cats:[
     {id:"all",ur:"سب چیزیں",en:"All Items",ar:"كل المنتجات",zh:"全部商品"},
@@ -482,7 +481,7 @@ function renderLogos(){
 
 function loadState(){
   try{
-    var raw=localStorage.getItem("skm_proof_v4");
+    var raw=localStorage.getItem("skm_proof_v6");
     if(raw){
       var p=JSON.parse(raw);
       if(p.wa)D.wa=cleanWa(p.wa);
@@ -501,7 +500,7 @@ function loadState(){
 }
 function saveState(){
   try{
-    localStorage.setItem("skm_proof_v4",JSON.stringify({
+    localStorage.setItem("skm_proof_v6",JSON.stringify({
       wa:D.wa,pin:D.pin,logoUrl:D.logoUrl,payText:D.payText,pending:D.pending,items:D.items,lang:S.lang
     }));
   }catch(e){}
