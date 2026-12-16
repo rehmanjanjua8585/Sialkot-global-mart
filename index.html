@@ -30,6 +30,39 @@ button,input,select,textarea{font:inherit;color:inherit}
 .h{display:none!important}
 .w{max-width:540px;margin:0 auto;padding:0 12px}
 
+.splash{
+  position:fixed;inset:0;z-index:80;
+  background:radial-gradient(circle at top,#2b200e,#090704 68%,#040302);
+  display:flex;align-items:center;justify-content:center;padding:20px;
+  text-align:center;transition:opacity .35s ease
+}
+.splash-card{
+  width:100%;max-width:420px;
+  background:rgba(20,15,9,.96);
+  border:1px solid var(--a2);
+  border-radius:20px;
+  padding:24px 18px;
+  box-shadow:0 0 0 1px rgba(246,219,136,.22),0 18px 45px rgba(0,0,0,.75)
+}
+.logo-frame{
+  width:104px;height:104px;margin:0 auto 12px;
+  border-radius:50%;
+  border:2px solid var(--a2);
+  background:radial-gradient(circle,#362711,#120d06 75%);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 24px rgba(212,175,55,.28);
+  overflow:hidden
+}
+.logo-frame img,.logo-frame svg{width:92px;height:92px;object-fit:contain;display:block}
+.mini-logo{
+  width:40px;height:40px;border-radius:50%;
+  border:1.5px solid var(--a2);
+  background:radial-gradient(circle,#362711,#120d06 75%);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;overflow:hidden;cursor:pointer
+}
+.mini-logo img,.mini-logo svg{width:34px;height:34px;object-fit:contain;display:block}
+
 .hd{
   position:sticky;top:0;z-index:40;
   background:rgba(15,11,6,.96);
@@ -103,9 +136,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 .nv{
   position:fixed;bottom:0;left:0;right:0;z-index:40;
   background:rgba(15,11,6,.97);border-top:1px solid var(--bd);
-  display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center
+  display:grid;grid-template-columns:1fr 1fr;text-align:center
 }
-.nv button,.nv a{
+.nv button{
   background:none;border:none;padding:8px 4px;font-size:11px;font-weight:700;
   display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer
 }
@@ -122,39 +155,49 @@ button,input,select,textarea{font:inherit;color:inherit}
   background:var(--inp);border:1px solid var(--bd);border-radius:9px;
   padding:8px;margin-top:7px;font-size:12px
 }
+.proof-img{
+  width:100%;max-height:190px;object-fit:contain;background:#050402;
+  border:1px solid var(--bd);border-radius:8px;margin-top:6px;display:block
+}
 .crest{
   display:inline-block;font-size:10px;letter-spacing:1.6px;text-transform:uppercase;
   color:var(--a2);border:1px solid var(--bd);background:rgba(212,175,55,.08);
   padding:2px 10px;border-radius:999px;margin-bottom:6px
-}
-.qr-box{
-  background:var(--inp);border:1px solid var(--bd);border-radius:12px;
-  padding:12px;margin-top:10px;text-align:center
-}
-.qr-box img{
-  width:170px;height:170px;background:#fff;padding:8px;border-radius:10px;
-  display:inline-block;margin-top:8px
 }
 .route-btns{display:flex;flex-direction:column;gap:8px;margin-top:10px}
 </style>
 </head>
 <body>
 
+<!-- 1. انٹرنس پر ویلکم اور گلوب لوگو -->
+<div id="welcomeSplash" class="splash" dir="ltr">
+  <div class="splash-card">
+    <div id="splashLogoBox" class="logo-frame"></div>
+    <div class="crest">Antique Sialkot Heritage</div>
+    <div style="font-size:20px;font-weight:800;color:var(--a2);margin-top:4px">Welcome to Sialkot Global Mart</div>
+    <p style="font-size:12px;color:var(--mu);margin-top:6px">سیالکوٹ کی ہر خاص چیز — دنیا بھر کے لیے</p>
+    <button id="enterAppBtn" type="button" class="bt br" style="width:100%;padding:11px;font-size:14px;margin-top:16px">ایپ میں داخل ہوں / Enter Mart</button>
+  </div>
+</div>
+
+<!-- 2. ایپ کے اندر سب سے اوپر لوگو اور ہیڈر -->
 <header class="hd">
   <div class="w r" style="padding:8px 10px">
-    <div style="min-width:0;flex:1">
-      <b id="brandTitle" style="font-size:14px;font-weight:800;display:block;color:var(--a2)">Sialkot Global Mart</b>
-      <span id="brandSub" style="font-size:10px;color:var(--mu);display:block">سیالکوٹ کی ہر خاص چیز — دنیا بھر کے لیے</span>
+    <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1">
+      <div id="headerLogoBox" class="mini-logo" title="Welcome to Sialkot Global Mart"></div>
+      <div style="min-width:0;flex:1">
+        <b id="brandTitle" style="font-size:14px;font-weight:800;display:block;color:var(--a2)">Sialkot Global Mart</b>
+        <span id="brandSub" style="font-size:10px;color:var(--mu);display:block">سیالکوٹ کی ہر خاص چیز — دنیا بھر کے لیے</span>
+      </div>
     </div>
-    <div style="display:flex;align-items:center;gap:5px;flex-shrink:0">
+    <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
       <select id="langSel" class="mini-sel">
         <option value="ur">اردو</option>
         <option value="en">English</option>
         <option value="ar">العربية</option>
         <option value="zh">中文</option>
       </select>
-      <button id="openAdm" type="button" class="bt bd" title="Admin Only">⚙️</button>
-      <a id="waTop" href="https://wa.me/923216188143" target="_blank" class="bt br">WhatsApp</a>
+      <button id="openAdm" type="button" class="bt br" title="Admin Approvals & Settings">⚙️ ایڈمن</button>
     </div>
   </div>
 </header>
@@ -162,14 +205,17 @@ button,input,select,textarea{font:inherit;color:inherit}
 <main class="w">
   <div id="toast" class="ts h"></div>
 
+  <!-- لوگو + Welcome to Sialkot Global Mart بینر -->
   <section class="bx" style="text-align:center;border-color:var(--a2)">
+    <div id="bannerLogoBox" class="logo-frame" style="width:82px;height:82px;margin-bottom:8px"></div>
     <div id="crestBadge" class="crest">Antique Sialkot Heritage</div>
-    <h1 id="heroTitle" style="font-size:19px;font-weight:800;color:var(--a2)">Sialkot Global Mart</h1>
-    <p id="heroDesc" style="font-size:12px;color:var(--mu);margin-top:4px">سیالکوٹ سے دنیا بھر میں آرڈر کریں۔ ٹوٹل ریٹ واضح، پیمنٹ پہلے، اور براہِ راست واٹس ایپ پر کنفرمیشن۔</p>
+    <div style="font-size:13px;font-weight:800;color:var(--a2);letter-spacing:.4px" dir="ltr">Welcome to Sialkot Global Mart</div>
+    <h1 id="heroTitle" style="font-size:19px;font-weight:800;color:var(--a2);margin-top:2px">Sialkot Global Mart</h1>
+    <p id="heroDesc" style="font-size:12px;color:var(--mu);margin-top:4px">سیالکوٹ سے دنیا بھر میں آرڈر کریں۔ ٹوٹل ریٹ واضح، پیمنٹ پہلے، اور متعلقہ ایکسپورٹر کے واٹس ایپ پر آرڈر۔</p>
     <div id="prepayBanner" class="pay-rule">⚠️ پہلے پیمنٹ ہوگی، پھر آگے کا کام شروع ہوگا۔</div>
   </section>
 
-  <!-- کیٹیگری اور پروڈکٹس + ایکسپورٹر رجسٹریشن -->
+  <!-- کیٹیگری اور پروڈکٹس + ایکسپورٹر سبمیشن (پروف تصویر کے ساتھ) -->
   <section class="bx">
     <div class="r" style="margin-bottom:8px">
       <div class="h3" style="margin:0"><span class="bar"></span><span id="catHeading">1. چیز منتخب کریں</span></div>
@@ -179,14 +225,14 @@ button,input,select,textarea{font:inherit;color:inherit}
     <div id="itemGrid" class="g2"></div>
 
     <div style="margin-top:12px;text-align:center">
-      <button id="toggleExpForm" type="button" class="bt ba" style="width:100%;padding:9px">+ رجسٹرڈ فرم / ایکسپورٹر اپنا سامان لگوائیں (فیس: 5,000 روپے)</button>
+      <button id="toggleExpForm" type="button" class="bt ba" style="width:100%;padding:9px">+ رجسٹرڈ فرم / ایکسپورٹر اپنا سامان و پیمنٹ پروف لگوائیں (فیس: 5,000 روپے)</button>
     </div>
 
-    <!-- ایکسپورٹر / رجسٹرڈ فرم سبمیشن فارم -->
+    <!-- ایکسپورٹر فارم -->
     <div id="expFormBox" class="bx h" style="background:var(--c2);border-color:var(--a2)">
-      <div class="h3"><span class="bar"></span><span id="expHeading">ایکسپورٹر / رجسٹرڈ فرم تفصیلات</span></div>
+      <div class="h3"><span class="bar"></span><span id="expHeading">ایکسپورٹر / رجسٹرڈ فرم تفصیل و پیمنٹ پروف</span></div>
       <p style="font-size:11px;color:var(--mu)">
-        اپنی کیٹیگری میں فرم کی مکمل تفصیل، اپنا واٹس ایپ نمبر، پروڈکٹ، ٹوٹل ریٹ اور تصاویر بھریں۔ اس آئٹم کے آرڈرز سیدھا اسی ایکسپورٹر کے واٹس ایپ پر جائیں گے۔ فیس <b>5,000 روپے</b> بینک ٹرانسفر/IBAN پر موصول ہونے کے بعد ہی اپروو کر کے لائیو کیا جائے گا۔
+        اپنی کیٹیگری میں فرم کی مکمل تفصیل، اپنا واٹس ایپ نمبر، پروڈکٹ، ریٹ، پروڈکٹ تصویر اور <b>5,000 روپے فیس کی پیمنٹ رسید/تصویر</b> لگائیں۔ یہ درخواست ایپ کے ایڈمن پینل میں جائے گی؛ آپ پیمنٹ کی تصویر دیکھ کر اپروو کریں گے تو لائیو ہوگی۔
       </p>
 
       <label class="l">فرم کا نام / پیسے بھیجنے والے کا نام *</label>
@@ -212,18 +258,17 @@ button,input,select,textarea{font:inherit;color:inherit}
       <label class="l">ٹوٹل ریٹ (مثلاً $10، $100، $500) *</label>
       <input id="expPrice" dir="ltr" class="f" placeholder="$100">
 
-      <label class="l">تصویر منتخب کریں (فون سے یا لنک)</label>
+      <label class="l">پروڈکٹ کی تصویر منتخب کریں *</label>
       <input id="expImgFile" type="file" accept="image/*" class="f">
-      <input id="expImgUrl" dir="ltr" class="f" placeholder="https://... (اختیاری)">
+      <input id="expImgUrl" dir="ltr" class="f" placeholder="https://... (اختیاری لنک)">
+
+      <label class="l">پیمنٹ پروف / رسید کی تصویر (5,000 روپے فیس) *</label>
+      <input id="expProofFile" type="file" accept="image/*" class="f">
 
       <label class="l">فرم و ایکسپورٹ تفصیل *</label>
       <textarea id="expDesc" rows="2" class="f" placeholder="Registration, capacity, export details..."></textarea>
 
-      <div class="pay-rule">
-        پہلے واٹس ایپ (0321-6188143) پر رابطہ کر کے بینک/IBAN تفصیل لیں اور <b>5,000 روپے</b> فیس بھیجیں؛ پیمنٹ وصول ہونے پر ہی اپروو کیا جائے گا۔
-      </div>
-
-      <button id="sendExpReq" type="button" class="bt bg" style="width:100%;padding:10px;margin-top:10px">📤 اپروو لنک اور تفصیل واٹس ایپ پر بھیجیں</button>
+      <button id="sendExpReq" type="button" class="bt bg" style="width:100%;padding:10px;margin-top:10px">📤 پروف اور تفصیل ایڈمن اپروول کے لیے بھیجیں</button>
     </div>
   </section>
 
@@ -252,7 +297,7 @@ button,input,select,textarea{font:inherit;color:inherit}
       <textarea id="cNote" rows="2" class="f"></textarea>
 
       <div id="payBox" class="pay-rule">
-        پہلے پیمنٹ بھیجیں (آرڈر کوڈ کے ساتھ) اور رسید واٹس ایپ پر بھیجیں؛ پیمنٹ کنفرم ہونے کے بعد ہی آگے کارروائی ہوگی۔
+        پہلے پیمنٹ بھیجیں (آرڈر کوڈ کے ساتھ) اور رسید متعلقہ سیلر کے واٹس ایپ پر بھیجیں؛ پیمنٹ کنفرم ہونے کے بعد ہی آگے کارروائی ہوگی۔
       </div>
 
       <div class="pv">
@@ -266,23 +311,13 @@ button,input,select,textarea{font:inherit;color:inherit}
       <div id="routeBtns" class="route-btns"></div>
     </form>
   </section>
-
-  <!-- ایپ کا QR کوڈ باکس -->
-  <section class="bx">
-    <div class="h3"><span class="bar"></span><span>ایپ کا QR کوڈ</span></div>
-    <p style="font-size:12px;color:var(--mu)">اس QR کوڈ کو اسکین کر کے یا شیئر کر کے لوگ سیدھا آپ کی ایپ پر آ سکتے ہیں۔</p>
-    <div class="qr-box">
-      <div id="qrUrlLabel" style="font-size:11px;color:var(--a2);word-break:break-all" dir="ltr"></div>
-      <img id="qrImg" alt="App QR Code">
-    </div>
-  </section>
 </main>
 
-<!-- ایڈمن ماڈل -->
+<!-- ایڈمن ماڈل (پروف تصویر + پیمنٹ شو + اپروو بٹن) -->
 <div id="admModal" class="md h">
-  <div class="bx" style="width:100%;max-width:410px;border-color:var(--a2);margin:0;max-height:90vh;overflow-y:auto">
+  <div class="bx" style="width:100%;max-width:430px;border-color:var(--a2);margin:0;max-height:90vh;overflow-y:auto">
     <div class="r">
-      <b id="admTitle" style="color:var(--a2)">ایڈمن کنٹرول (صرف ایڈمن)</b>
+      <b id="admTitle" style="color:var(--a2)">ایڈمن پینل (پروف و اپروول)</b>
       <button id="closeAdm" type="button" style="background:none;border:none;font-size:18px;cursor:pointer">✕</button>
     </div>
 
@@ -295,14 +330,21 @@ button,input,select,textarea{font:inherit;color:inherit}
     </form>
 
     <div id="admPanel" class="h">
+      <b style="font-size:13px;color:var(--a2);display:block;margin-top:8px">پینڈنگ ایکسپورٹر درخواستیں (پیمنٹ پروف تصویر کے ساتھ)</b>
+      <div id="pendingList"></div>
+
+      <hr style="border:none;border-top:1px solid var(--bd);margin:12px 0">
       <label class="l">نیا ایڈمن پن تبدیل کریں (اختیاری)</label>
       <input id="newPinInput" type="text" dir="ltr" class="f" placeholder="مثلاً 7860">
 
-      <label class="l">آپ کا اپنا واٹس ایپ نمبر (اپنی آئٹمز کے آرڈرز کے لیے)</label>
+      <label class="l">اپنی آئٹمز کے لیے واٹس ایپ نمبر</label>
       <input id="admWa" dir="ltr" class="f" value="923216188143">
 
+      <label class="l">کسٹم لوگو تصویر کا لنک (اختیاری)</label>
+      <input id="admLogoUrl" dir="ltr" class="f" placeholder="https://... (خالی چھوڑیں تو تیار لوگو رہے گا)">
+
       <label class="l">پیمنٹ ہدایت (گاہک کو آرڈر کے وقت نظر آئے گی)</label>
-      <textarea id="admPayText" rows="2" class="f">پہلے پیمنٹ بھیجیں (آرڈر کوڈ کے ساتھ) اور رسید واٹس ایپ پر بھیجیں؛ پیمنٹ کنفرم ہونے کے بعد ہی آگے کارروائی ہوگی۔</textarea>
+      <textarea id="admPayText" rows="2" class="f">پہلے پیمنٹ بھیجیں (آرڈر کوڈ کے ساتھ) اور رسید متعلقہ سیلر کے واٹس ایپ پر بھیجیں؛ پیمنٹ کنفرم ہونے کے بعد ہی آگے کارروائی ہوگی۔</textarea>
 
       <div style="display:flex;gap:6px;margin-top:9px">
         <button id="saveCfgBtn" type="button" class="bt bg" style="flex:1">سیٹنگ محفوظ کریں</button>
@@ -349,12 +391,22 @@ button,input,select,textarea{font:inherit;color:inherit}
 <nav class="nv">
   <button id="navShop" type="button"><span>🛍️</span><span id="nv1">آئٹمز</span></button>
   <button id="navOrd" type="button"><span>📝</span><span id="nv2">آرڈر</span></button>
-  <a id="navWaLink" href="https://wa.me/923216188143" target="_blank" style="color:#25D366"><span>💬</span><span id="nv3">0321-6188143</span></a>
 </nav>
 
 <script>
 (function(){
 var $=function(id){return document.getElementById(id);};
+
+var EMBLEM_SVG='<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">'+
+  '<circle cx="50" cy="50" r="43" stroke="#f6db88" stroke-width="2.5"/>'+
+  '<circle cx="50" cy="50" r="35" stroke="#d4af37" stroke-width="1.2" stroke-dasharray="3 2"/>'+
+  '<ellipse cx="50" cy="50" rx="18" ry="33" stroke="#f6db88" stroke-width="1.8"/>'+
+  '<line x1="16" y1="50" x2="84" y2="50" stroke="#f6db88" stroke-width="1.8"/>'+
+  '<path d="M23 33Q50 40 77 33" stroke="#d4af37" stroke-width="1.4"/>'+
+  '<path d="M23 67Q50 60 77 67" stroke="#d4af37" stroke-width="1.4"/>'+
+  '<path d="M36 22L50 13L64 22" stroke="#f6db88" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'+
+  '<text x="50" y="86" text-anchor="middle" fill="#f6db88" font-size="9.5" font-weight="bold" letter-spacing="1.5">SGM</text>'+
+'</svg>';
 
 function cleanWa(num){
   var d=String(num||"").replace(/\D/g,"");
@@ -367,7 +419,8 @@ function cleanWa(num){
 var D={
   wa:"923216188143",
   pin:"1234",
-  payText:"پہلے پیمنٹ بھیجیں (آرڈر کوڈ کے ساتھ) اور رسید واٹس ایپ پر بھیجیں؛ پیمنٹ کنفرم ہونے کے بعد ہی آگے کارروائی ہوگی۔",
+  logoUrl:"",
+  payText:"پہلے پیمنٹ بھیجیں (آرڈر کوڈ کے ساتھ) اور رسید متعلقہ سیلر کے واٹس ایپ پر بھیجیں؛ پیمنٹ کنفرم ہونے کے بعد ہی آگے کارروائی ہوگی۔",
   cats:[
     {id:"all",ur:"سب چیزیں",en:"All Items",ar:"كل المنتجات",zh:"全部商品"},
     {id:"sports",ur:"کھیلوں کا سامان",en:"Sports Goods",ar:"المعدات الرياضية",zh:"体育用品"},
@@ -378,6 +431,7 @@ var D={
     {id:"apparel",ur:"اسپورٹس ویئر",en:"Sportswear",ar:"الملابس الرياضية",zh:"运动服饰"},
     {id:"craft",ur:"میوزیکل و کرافٹ",en:"Musical & Craft",ar:"الموسيقى والحرف",zh:"乐器与工艺"}
   ],
+  pending:[],
   items:[
     {id:"i1",cat:"sports",firm:"Sialkot Export",wa:"923216188143",name:"Classic Stitched Football",price:"$25",img:"https://images.unsplash.com/photo-1575361204480-aadea25e6e68?auto=format&fit=crop&w=600&q=75"},
     {id:"i2",cat:"sports",firm:"Sialkot Export",wa:"923216188143",name:"Heritage Cricket Kit",price:"$120",img:"https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=600&q=75"},
@@ -392,8 +446,8 @@ var D={
 };
 
 var T={
-  ur:{dir:"rtl",crest:"Antique Sialkot Heritage",brand:"Sialkot Global Mart",sub:"سیالکوٹ کی ہر خاص چیز — دنیا بھر کے لیے",heroT:"Sialkot Global Mart",heroD:"سیالکوٹ سے دنیا بھر میں آرڈر کریں۔ ٹوٹل ریٹ واضح، پیمنٹ پہلے، اور براہِ راست واٹس ایپ پر کنفرمیشن۔",prepay:"⚠️ پہلے پیمنٹ ہوگی، پھر آگے کا کام شروع ہوگا۔",catH:"1. چیز منتخب کریں",sel:"منتخب",ordH:"2. آرڈر کی تفصیل",name:"آپ کا نام *",phone:"واٹس ایپ / فون *",city:"ملک / شہر *",addr:"مکمل پتہ *",note:"مزید تفصیل (سائز / رنگ / مقدار)",prev:"آرڈر پیغام:",copy:"کاپی",send:"💬 واٹس ایپ پر آرڈر بھیجیں",nv1:"آئٹمز",nv2:"آرڈر"},
-  en:{dir:"ltr",crest:"Antique Sialkot Heritage",brand:"Sialkot Global Mart",sub:"Everything From Sialkot — Worldwide",heroT:"Sialkot Global Mart",heroD:"Order directly from Sialkot anywhere in the world. Clear total price, payment first, instant WhatsApp confirmation.",prepay:"⚠️ Payment is required first before order processing begins.",catH:"1. Select Items",sel:"selected",ordH:"2. Order Details",name:"Your Name *",phone:"WhatsApp / Phone *",city:"Country & City *",addr:"Full Address *",note:"Details (Size / Color / Qty)",prev:"Order Message:",copy:"Copy",send:"💬 Send Order on WhatsApp",nv1:"Items",nv2:"Order"},
+  ur:{dir:"rtl",crest:"Antique Sialkot Heritage",brand:"Sialkot Global Mart",sub:"سیالکوٹ کی ہر خاص چیز — دنیا بھر کے لیے",heroT:"Sialkot Global Mart",heroD:"سیالکوٹ سے دنیا بھر میں آرڈر کریں۔ ٹوٹل ریٹ واضح، پیمنٹ پہلے، اور متعلقہ ایکسپورٹر کے واٹس ایپ پر آرڈر۔",prepay:"⚠️ پہلے پیمنٹ ہوگی، پھر آگے کا کام شروع ہوگا۔",catH:"1. چیز منتخب کریں",sel:"منتخب",ordH:"2. آرڈر کی تفصیل",name:"آپ کا نام *",phone:"واٹس ایپ / فون *",city:"ملک / شہر *",addr:"مکمل پتہ *",note:"مزید تفصیل (سائز / رنگ / مقدار)",prev:"آرڈر پیغام:",copy:"کاپی",send:"💬 واٹس ایپ پر آرڈر بھیجیں",nv1:"آئٹمز",nv2:"آرڈر"},
+  en:{dir:"ltr",crest:"Antique Sialkot Heritage",brand:"Sialkot Global Mart",sub:"Everything From Sialkot — Worldwide",heroT:"Sialkot Global Mart",heroD:"Order directly from Sialkot anywhere in the world. Clear total price, payment first, order goes to seller WhatsApp.",prepay:"⚠️ Payment is required first before order processing begins.",catH:"1. Select Items",sel:"selected",ordH:"2. Order Details",name:"Your Name *",phone:"WhatsApp / Phone *",city:"Country & City *",addr:"Full Address *",note:"Details (Size / Color / Qty)",prev:"Order Message:",copy:"Copy",send:"💬 Send Order on WhatsApp",nv1:"Items",nv2:"Order"},
   ar:{dir:"rtl",crest:"تراث سيالكوت العريق",brand:"Sialkot Global Mart",sub:"كل منتجات سيالكوت — إلى جميع أنحاء العالم",heroT:"Sialkot Global Mart",heroD:"اطلب مباشرة من سيالكوت إلى أي مكان في العالم. السعر الإجمالي واضح والدفع أولاً.",prepay:"⚠️ يتم الدفع أولاً قبل البدء في تنفيذ الطلب.",catH:"1. اختر المنتجات",sel:"محدد",ordH:"2. تفاصيل الطلب",name:"الاسم *",phone:"واتساب / الهاتف *",city:"الدولة والمدينة *",addr:"العنوان الكامل *",note:"ملاحظات (المقاس / اللون / الكمية)",prev:"نص الطلب:",copy:"نسخ",send:"💬 إرسال الطلب عبر واتساب",nv1:"المنتجات",nv2:"الطلب"},
   zh:{dir:"ltr",crest:"锡亚尔科特古典匠心",brand:"Sialkot Global Mart",sub:"源自锡亚尔科特 — 全球直邮",heroT:"Sialkot Global Mart",heroD:"从锡亚尔科特向全球下单。一口价清晰透明，先付款后处理。",prepay:"⚠️ 需先完成付款，随后才会开始处理订单。",catH:"1. 选择商品",sel:"已选",ordH:"2. 订单信息",name:"您的姓名 *",phone:"WhatsApp / 电话 *",city:"国家与城市 *",addr:"详细地址 *",note:"备注（尺码 / 颜色 / 数量）",prev:"订单消息：",copy:"复制",send:"💬 通过 WhatsApp 发送订单",nv1:"商品",nv2:"下单"}
 };
@@ -401,14 +455,25 @@ var T={
 var S={lang:"ur",cat:"all",picked:new Set(["i1"]),orderCode:genCode()};
 function genCode(){return "SKT-"+Math.floor(100000+Math.random()*900000);}
 
+function renderLogos(){
+  var content=D.logoUrl
+    ? '<img src="'+D.logoUrl+'" alt="Sialkot Global Mart Logo" onerror="this.outerHTML=EMBLEM_SVG">'
+    : EMBLEM_SVG;
+  $("splashLogoBox").innerHTML=content;
+  $("headerLogoBox").innerHTML=content;
+  $("bannerLogoBox").innerHTML=content;
+}
+
 function loadState(){
   try{
-    var raw=localStorage.getItem("skm_route_v1");
+    var raw=localStorage.getItem("skm_proof_v1");
     if(raw){
       var p=JSON.parse(raw);
       if(p.wa)D.wa=cleanWa(p.wa);
       if(p.pin)D.pin=String(p.pin);
+      if(p.logoUrl)D.logoUrl=p.logoUrl;
       if(p.payText)D.payText=p.payText;
+      if(Array.isArray(p.pending))D.pending=p.pending;
       if(Array.isArray(p.items)&&p.items.length){
         D.items=p.items.map(function(x){
           return Object.assign({},x,{wa:cleanWa(x.wa||D.wa)});
@@ -420,8 +485,8 @@ function loadState(){
 }
 function saveState(){
   try{
-    localStorage.setItem("skm_route_v1",JSON.stringify({
-      wa:D.wa,pin:D.pin,payText:D.payText,items:D.items,lang:S.lang
+    localStorage.setItem("skm_proof_v1",JSON.stringify({
+      wa:D.wa,pin:D.pin,logoUrl:D.logoUrl,payText:D.payText,pending:D.pending,items:D.items,lang:S.lang
     }));
   }catch(e){}
 }
@@ -433,35 +498,6 @@ function toast(msg,err){
   el.style.borderColor=err?"#dc2626":"#16a34a";
   el.classList.remove("h");
   setTimeout(function(){el.classList.add("h");},2800);
-}
-
-function renderQr(){
-  var targetUrl=window.location.href.split("?")[0]||"https://sialkot-global-mart.example";
-  $("qrUrlLabel").textContent=targetUrl;
-  $("qrImg").src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data="+encodeURIComponent(targetUrl);
-}
-
-function checkApproveQuery(){
-  try{
-    var params=new URLSearchParams(window.location.search);
-    if(params.get("approve_item")==="1"&&params.get("payload")){
-      var obj=JSON.parse(decodeURIComponent(params.get("payload")));
-      var expTargetWa=cleanWa(obj&&obj.wa);
-      if(obj&&obj.name&&obj.price){
-        D.items.unshift({
-          id:"exp_"+Date.now(),
-          cat:obj.cat||"sports",
-          firm:obj.firm||"Registered Exporter",
-          wa:expTargetWa,
-          name:obj.name,
-          price:obj.price,
-          img:obj.img||"https://images.unsplash.com/photo-1575361204480-aadea25e6e68?auto=format&fit=crop&w=600&q=75"
-        });
-        saveState();
-        toast("ایکسپورٹر آئٹم اپروو ہو گئی؛ آرڈر اسی کے واٹس ایپ پر جائیں گے۔",0);
-      }
-    }
-  }catch(e){}
 }
 
 function applyLang(){
@@ -487,8 +523,6 @@ function applyLang(){
   $("nv1").textContent=t.nv1;
   $("nv2").textContent=t.nv2;
   $("payBox").textContent=D.payText;
-  $("waTop").href="https://wa.me/"+D.wa;
-  $("navWaLink").href="https://wa.me/"+D.wa;
 }
 
 function renderCats(){
@@ -584,8 +618,6 @@ function renderRouteButtons(){
     b1.style.padding="11px";
     b1.style.fontSize="14px";
     b1.textContent=label+" ("+g0.firm+")";
-    b1.dataset.wa=g0.wa;
-    b1.dataset.msg=buildMsgForGroup(g0);
     wrap.appendChild(b1);
     return;
   }
@@ -619,11 +651,28 @@ function updateMsg(){
   renderRouteButtons();
 }
 
+$("enterAppBtn").onclick=function(){
+  $("welcomeSplash").style.opacity="0";
+  setTimeout(function(){$("welcomeSplash").classList.add("h");},320);
+};
+
+$("headerLogoBox").onclick=function(){
+  $("welcomeSplash").style.opacity="1";
+  $("welcomeSplash").classList.remove("h");
+};
+
 $("toggleExpForm").onclick=function(){
   $("expFormBox").classList.toggle("h");
 };
 
-function submitExporter(imgSrc){
+function readFileData(file,cb){
+  if(!file)return cb("");
+  var rd=new FileReader();
+  rd.onload=function(){cb(rd.result||"");};
+  rd.readAsDataURL(file);
+}
+
+$("sendExpReq").onclick=function(){
   var firm=$("expFirm").value.trim();
   var waRaw=$("expWa").value.trim();
   var waClean=cleanWa(waRaw);
@@ -631,38 +680,111 @@ function submitExporter(imgSrc){
   var prod=$("expProd").value.trim();
   var price=$("expPrice").value.trim();
   var desc=$("expDesc").value.trim();
+  var imgF=$("expImgFile").files[0];
+  var imgU=$("expImgUrl").value.trim();
+  var proofF=$("expProofFile").files[0];
+
   if(!firm||!waRaw||!prod||!price||!desc){
     return toast("فرم نام، واٹس ایپ نمبر، پروڈکٹ، ریٹ اور تفصیل درج کریں",1);
   }
-  var safeImg=(imgSrc&&imgSrc.indexOf("data:")!==0)?imgSrc:"https://images.unsplash.com/photo-1575361204480-aadea25e6e68?auto=format&fit=crop&w=600&q=75";
-  var payloadObj={firm:firm,wa:waClean,cat:cat,name:prod,price:price,img:safeImg};
-  var baseAppUrl=window.location.href.split("?")[0];
-  var approveLink=baseAppUrl+"?approve_item=1&payload="+encodeURIComponent(JSON.stringify(payloadObj));
-
-  var msg="New Exporter Listing Request (Fee: 5,000 PKR)\n"+
-    "• Firm / Payer: "+firm+"\n"+
-    "• Exporter WhatsApp (Orders go here): "+waClean+"\n"+
-    "• Category: "+cat+"\n"+
-    "• Product: "+prod+"\n"+
-    "• Total Rate: "+price+"\n"+
-    "• Details: "+desc+"\n\n"+
-    "Note: Approve ONLY after 5,000 PKR bank transfer is received.\n"+
-    "✅ Approve & Publish Link:\n"+approveLink;
-
-  window.open("https://wa.me/"+D.wa+"?text="+encodeURIComponent(msg),"_blank");
-}
-
-$("sendExpReq").onclick=function(){
-  var f=$("expImgFile").files[0];
-  var u=$("expImgUrl").value.trim();
-  if(f){
-    var rd=new FileReader();
-    rd.onload=function(){submitExporter(u||rd.result);};
-    rd.readAsDataURL(f);
-  }else{
-    submitExporter(u);
+  if(!proofF){
+    return toast("پیمنٹ پروف / رسید کی تصویر لازمی لگائیں",1);
   }
+
+  readFileData(imgF,function(imgData){
+    readFileData(proofF,function(proofData){
+      D.pending.unshift({
+        id:"req_"+Date.now(),
+        firm:firm,
+        wa:waClean,
+        cat:cat,
+        name:prod,
+        price:price,
+        desc:desc,
+        img:imgData||imgU||"https://images.unsplash.com/photo-1575361204480-aadea25e6e68?auto=format&fit=crop&w=600&q=75",
+        proofImg:proofData,
+        proofVisible:false
+      });
+      saveState();
+      $("expFirm").value="";
+      $("expWa").value="";
+      $("expProd").value="";
+      $("expPrice").value="";
+      $("expImgFile").value="";
+      $("expImgUrl").value="";
+      $("expProofFile").value="";
+      $("expDesc").value="";
+      $("expFormBox").classList.add("h");
+      toast("درخواست اور پروف ایڈمن پینل میں محفوظ ہو گئی۔",0);
+    });
+  });
 };
+
+function renderPending(){
+  var wrap=$("pendingList");
+  wrap.innerHTML="";
+  if(!D.pending.length){
+    wrap.innerHTML='<div style="font-size:12px;color:var(--mu);margin-top:6px">کوئی پینڈنگ درخواست نہیں ہے۔</div>';
+    return;
+  }
+  D.pending.forEach(function(req,idx){
+    var box=document.createElement("div");
+    box.className="adm-item";
+    box.innerHTML=
+      '<div><b>'+req.firm+'</b> — '+req.name+' ('+req.price+')</div>'+
+      '<div style="font-size:11px;color:var(--mu)">Category: '+req.cat+' | Seller WA: '+req.wa+'</div>'+
+      '<div style="font-size:11px;color:var(--mu);margin-top:2px">'+req.desc+'</div>'+
+      '<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">'+
+        '<button type="button" data-showproof="'+idx+'" class="bt ba">🖼️ پیمنٹ پروف تصویر</button>'+
+        '<button type="button" data-app="'+idx+'" class="bt bg">✓ اپروو اور لائیو کریں</button>'+
+        '<button type="button" data-rej="'+idx+'" class="bt bd" style="color:#f87171">✕ مسترد</button>'+
+      '</div>'+
+      (req.proofVisible&&req.proofImg?'<img src="'+req.proofImg+'" alt="Payment Proof" class="proof-img">':'');
+    wrap.appendChild(box);
+  });
+
+  wrap.querySelectorAll("[data-showproof]").forEach(function(btn){
+    btn.onclick=function(){
+      var i=Number(btn.getAttribute("data-showproof"));
+      D.pending[i].proofVisible=!D.pending[i].proofVisible;
+      renderPending();
+    };
+  });
+
+  wrap.querySelectorAll("[data-app]").forEach(function(btn){
+    btn.onclick=function(){
+      var i=Number(btn.getAttribute("data-app"));
+      var req=D.pending.splice(i,1)[0];
+      if(req){
+        D.items.unshift({
+          id:"live_"+Date.now(),
+          cat:req.cat,
+          firm:req.firm,
+          wa:cleanWa(req.wa),
+          name:req.name,
+          price:req.price,
+          img:req.img
+        });
+        saveState();
+        renderPending();
+        renderAdminItems();
+        renderItems();
+        updateMsg();
+        toast("آئٹم اپروو ہو کر لائیو شامل ہو گئی!",0);
+      }
+    };
+  });
+
+  wrap.querySelectorAll("[data-rej]").forEach(function(btn){
+    btn.onclick=function(){
+      var i=Number(btn.getAttribute("data-rej"));
+      D.pending.splice(i,1);
+      saveState();
+      renderPending();
+      toast("درخواست حذف کر دی گئی",0);
+    };
+  });
+}
 
 function renderAdminItems(){
   var wrap=$("admItemList");
@@ -768,7 +890,9 @@ $("pinForm").onsubmit=function(e){
     $("admPanel").classList.remove("h");
     $("newPinInput").value="";
     $("admWa").value=D.wa;
+    $("admLogoUrl").value=D.logoUrl||"";
     $("admPayText").value=D.payText;
+    renderPending();
     renderAdminItems();
   }else toast("غلط ایڈمن پن",1);
 };
@@ -778,9 +902,10 @@ $("saveCfgBtn").onclick=function(){
   if(np)D.pin=np;
   var w=cleanWa($("admWa").value.trim());
   if(w)D.wa=w;
+  D.logoUrl=$("admLogoUrl").value.trim();
   if($("admPayText").value.trim())D.payText=$("admPayText").value.trim();
   $("newPinInput").value="";
-  saveState();applyLang();updateMsg();
+  saveState();renderLogos();applyLang();updateMsg();
   toast("سیٹنگ محفوظ ہو گئی",0);
 };
 
@@ -833,11 +958,10 @@ $("navShop").onclick=function(){$("catBar").scrollIntoView({behavior:"smooth"});
 $("navOrd").onclick=function(){$("orderSec").scrollIntoView({behavior:"smooth"});};
 
 loadState();
-checkApproveQuery();
+renderLogos();
 applyLang();
 renderCats();
 renderItems();
-renderQr();
 updateMsg();
 })();
 </script>
