@@ -45,23 +45,23 @@ button,input,select,textarea{font:inherit;color:inherit}
   box-shadow:0 0 0 1px rgba(246,219,136,.22),0 18px 45px rgba(0,0,0,.75)
 }
 .logo-frame{
-  width:104px;height:104px;margin:0 auto 12px;
+  width:112px;height:112px;margin:0 auto 12px;
   border-radius:50%;
   border:2px solid var(--a2);
-  background:radial-gradient(circle,#362711,#120d06 75%);
+  background:radial-gradient(circle,#362711,#0e0a05 78%);
   display:flex;align-items:center;justify-content:center;
   box-shadow:0 0 24px rgba(212,175,55,.28);
   overflow:hidden
 }
-.logo-frame img,.logo-frame svg{width:92px;height:92px;object-fit:contain;display:block}
+.logo-frame img,.logo-frame svg{width:98px;height:98px;object-fit:contain;display:block}
 .mini-logo{
-  width:40px;height:40px;border-radius:50%;
+  width:42px;height:42px;border-radius:50%;
   border:1.5px solid var(--a2);
-  background:radial-gradient(circle,#362711,#120d06 75%);
+  background:radial-gradient(circle,#362711,#0e0a05 78%);
   display:flex;align-items:center;justify-content:center;
   flex-shrink:0;overflow:hidden;cursor:pointer
 }
-.mini-logo img,.mini-logo svg{width:34px;height:34px;object-fit:contain;display:block}
+.mini-logo img,.mini-logo svg{width:36px;height:36px;object-fit:contain;display:block}
 
 .hd{
   position:sticky;top:0;z-index:40;
@@ -169,7 +169,6 @@ button,input,select,textarea{font:inherit;color:inherit}
 </head>
 <body>
 
-<!-- 1. انٹرنس پر ویلکم اور گلوب لوگو -->
 <div id="welcomeSplash" class="splash" dir="ltr">
   <div class="splash-card">
     <div id="splashLogoBox" class="logo-frame"></div>
@@ -180,7 +179,6 @@ button,input,select,textarea{font:inherit;color:inherit}
   </div>
 </div>
 
-<!-- 2. ایپ کے اندر سب سے اوپر لوگو اور ہیڈر -->
 <header class="hd">
   <div class="w r" style="padding:8px 10px">
     <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1">
@@ -205,9 +203,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 <main class="w">
   <div id="toast" class="ts h"></div>
 
-  <!-- لوگو + Welcome to Sialkot Global Mart بینر -->
   <section class="bx" style="text-align:center;border-color:var(--a2)">
-    <div id="bannerLogoBox" class="logo-frame" style="width:82px;height:82px;margin-bottom:8px"></div>
+    <div id="bannerLogoBox" class="logo-frame" style="width:88px;height:88px;margin-bottom:8px"></div>
     <div id="crestBadge" class="crest">Antique Sialkot Heritage</div>
     <div style="font-size:13px;font-weight:800;color:var(--a2);letter-spacing:.4px" dir="ltr">Welcome to Sialkot Global Mart</div>
     <h1 id="heroTitle" style="font-size:19px;font-weight:800;color:var(--a2);margin-top:2px">Sialkot Global Mart</h1>
@@ -215,7 +212,6 @@ button,input,select,textarea{font:inherit;color:inherit}
     <div id="prepayBanner" class="pay-rule">⚠️ پہلے پیمنٹ ہوگی، پھر آگے کا کام شروع ہوگا۔</div>
   </section>
 
-  <!-- کیٹیگری اور پروڈکٹس + ایکسپورٹر سبمیشن (پروف تصویر کے ساتھ) -->
   <section class="bx">
     <div class="r" style="margin-bottom:8px">
       <div class="h3" style="margin:0"><span class="bar"></span><span id="catHeading">1. چیز منتخب کریں</span></div>
@@ -228,7 +224,6 @@ button,input,select,textarea{font:inherit;color:inherit}
       <button id="toggleExpForm" type="button" class="bt ba" style="width:100%;padding:9px">+ رجسٹرڈ فرم / ایکسپورٹر اپنا سامان و پیمنٹ پروف لگوائیں (فیس: 5,000 روپے)</button>
     </div>
 
-    <!-- ایکسپورٹر فارم -->
     <div id="expFormBox" class="bx h" style="background:var(--c2);border-color:var(--a2)">
       <div class="h3"><span class="bar"></span><span id="expHeading">ایکسپورٹر / رجسٹرڈ فرم تفصیل و پیمنٹ پروف</span></div>
       <p style="font-size:11px;color:var(--mu)">
@@ -272,7 +267,6 @@ button,input,select,textarea{font:inherit;color:inherit}
     </div>
   </section>
 
-  <!-- آرڈر سیکشن -->
   <section id="orderSec" class="bx">
     <div class="h3"><span class="bar"></span><span id="orderHeading">2. آرڈر کی تفصیل</span></div>
     <form id="orderForm" novalidate>
@@ -313,7 +307,6 @@ button,input,select,textarea{font:inherit;color:inherit}
   </section>
 </main>
 
-<!-- ایڈمن ماڈل (پروف تصویر + پیمنٹ شو + اپروو بٹن) -->
 <div id="admModal" class="md h">
   <div class="bx" style="width:100%;max-width:430px;border-color:var(--a2);margin:0;max-height:90vh;overflow-y:auto">
     <div class="r">
@@ -340,8 +333,8 @@ button,input,select,textarea{font:inherit;color:inherit}
       <label class="l">اپنی آئٹمز کے لیے واٹس ایپ نمبر</label>
       <input id="admWa" dir="ltr" class="f" value="923216188143">
 
-      <label class="l">کسٹم لوگو تصویر کا لنک (اختیاری)</label>
-      <input id="admLogoUrl" dir="ltr" class="f" placeholder="https://... (خالی چھوڑیں تو تیار لوگو رہے گا)">
+      <label class="l">کسٹم لوگو تصویر کا لنک (مثلاً ./logo.jpg یا https://...)</label>
+      <input id="admLogoUrl" dir="ltr" class="f" placeholder="./logo.jpg">
 
       <label class="l">پیمنٹ ہدایت (گاہک کو آرڈر کے وقت نظر آئے گی)</label>
       <textarea id="admPayText" rows="2" class="f">پہلے پیمنٹ بھیجیں (آرڈر کوڈ کے ساتھ) اور رسید متعلقہ سیلر کے واٹس ایپ پر بھیجیں؛ پیمنٹ کنفرم ہونے کے بعد ہی آگے کارروائی ہوگی۔</textarea>
@@ -397,15 +390,15 @@ button,input,select,textarea{font:inherit;color:inherit}
 (function(){
 var $=function(id){return document.getElementById(id);};
 
-var EMBLEM_SVG='<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">'+
-  '<circle cx="50" cy="50" r="43" stroke="#f6db88" stroke-width="2.5"/>'+
-  '<circle cx="50" cy="50" r="35" stroke="#d4af37" stroke-width="1.2" stroke-dasharray="3 2"/>'+
-  '<ellipse cx="50" cy="50" rx="18" ry="33" stroke="#f6db88" stroke-width="1.8"/>'+
-  '<line x1="16" y1="50" x2="84" y2="50" stroke="#f6db88" stroke-width="1.8"/>'+
-  '<path d="M23 33Q50 40 77 33" stroke="#d4af37" stroke-width="1.4"/>'+
-  '<path d="M23 67Q50 60 77 67" stroke="#d4af37" stroke-width="1.4"/>'+
-  '<path d="M36 22L50 13L64 22" stroke="#f6db88" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'+
-  '<text x="50" y="86" text-anchor="middle" fill="#f6db88" font-size="9.5" font-weight="bold" letter-spacing="1.5">SGM</text>'+
+var EMBLEM_SVG='<svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">'+
+  '<path d="M40 24L45 11L53 18L60 8L67 18L75 11L80 24Z" fill="#d4af37" stroke="#f6db88" stroke-width="1.6"/>'+
+  '<circle cx="60" cy="58" r="28" stroke="#f6db88" stroke-width="2.2" fill="#181209"/>'+
+  '<ellipse cx="60" cy="58" rx="13" ry="28" stroke="#d4af37" stroke-width="1.3"/>'+
+  '<line x1="32" y1="58" x2="88" y2="58" stroke="#d4af37" stroke-width="1.3"/>'+
+  '<path d="M24 84C20 66 24 46 35 34" stroke="#f6db88" stroke-width="2" stroke-linecap="round"/>'+
+  '<path d="M96 84C100 66 96 46 85 34" stroke="#f6db88" stroke-width="2" stroke-linecap="round"/>'+
+  '<path d="M25 83L60 91L95 83L91 96L60 102L29 96Z" fill="#8f1d1d" stroke="#f6db88" stroke-width="1.4"/>'+
+  '<text x="60" y="95" text-anchor="middle" fill="#fff7dc" font-size="7.5" font-weight="bold" letter-spacing=".8">GLOBAL MART</text>'+
 '</svg>';
 
 function cleanWa(num){
@@ -419,7 +412,7 @@ function cleanWa(num){
 var D={
   wa:"923216188143",
   pin:"1234",
-  logoUrl:"",
+  logoUrl:"./logo.jpg",
   payText:"پہلے پیمنٹ بھیجیں (آرڈر کوڈ کے ساتھ) اور رسید متعلقہ سیلر کے واٹس ایپ پر بھیجیں؛ پیمنٹ کنفرم ہونے کے بعد ہی آگے کارروائی ہوگی۔",
   cats:[
     {id:"all",ur:"سب چیزیں",en:"All Items",ar:"كل المنتجات",zh:"全部商品"},
@@ -466,12 +459,12 @@ function renderLogos(){
 
 function loadState(){
   try{
-    var raw=localStorage.getItem("skm_proof_v1");
+    var raw=localStorage.getItem("skm_proof_v2");
     if(raw){
       var p=JSON.parse(raw);
       if(p.wa)D.wa=cleanWa(p.wa);
       if(p.pin)D.pin=String(p.pin);
-      if(p.logoUrl)D.logoUrl=p.logoUrl;
+      if(typeof p.logoUrl==="string")D.logoUrl=p.logoUrl;
       if(p.payText)D.payText=p.payText;
       if(Array.isArray(p.pending))D.pending=p.pending;
       if(Array.isArray(p.items)&&p.items.length){
@@ -485,7 +478,7 @@ function loadState(){
 }
 function saveState(){
   try{
-    localStorage.setItem("skm_proof_v1",JSON.stringify({
+    localStorage.setItem("skm_proof_v2",JSON.stringify({
       wa:D.wa,pin:D.pin,logoUrl:D.logoUrl,payText:D.payText,pending:D.pending,items:D.items,lang:S.lang
     }));
   }catch(e){}
