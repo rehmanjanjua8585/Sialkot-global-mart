@@ -45,23 +45,23 @@ button,input,select,textarea{font:inherit;color:inherit}
   box-shadow:0 0 0 1px rgba(246,219,136,.22),0 18px 45px rgba(0,0,0,.75)
 }
 .logo-frame{
-  width:128px;height:128px;margin:0 auto 12px;
-  border-radius:50%;
+  width:168px;height:168px;margin:0 auto 12px;
+  border-radius:18px;
   border:2px solid var(--a2);
-  background:radial-gradient(circle,#2b1e0c,#090704 80%);
+  background:#090704;
   display:flex;align-items:center;justify-content:center;
   box-shadow:0 0 26px rgba(212,175,55,.32);
   overflow:hidden
 }
-.logo-frame img,.logo-frame svg{width:116px;height:116px;object-fit:contain;display:block}
+.logo-frame img,.logo-frame svg{width:100%;height:100%;object-fit:contain;display:block}
 .mini-logo{
-  width:46px;height:46px;border-radius:50%;
+  width:46px;height:46px;border-radius:10px;
   border:1.5px solid var(--a2);
-  background:radial-gradient(circle,#2b1e0c,#090704 80%);
+  background:#090704;
   display:flex;align-items:center;justify-content:center;
   flex-shrink:0;overflow:hidden;cursor:pointer
 }
-.mini-logo img,.mini-logo svg{width:40px;height:40px;object-fit:contain;display:block}
+.mini-logo img,.mini-logo svg{width:100%;height:100%;object-fit:contain;display:block}
 
 .hd{
   position:sticky;top:0;z-index:40;
@@ -204,7 +204,7 @@ button,input,select,textarea{font:inherit;color:inherit}
   <div id="toast" class="ts h"></div>
 
   <section class="bx" style="text-align:center;border-color:var(--a2)">
-    <div id="bannerLogoBox" class="logo-frame" style="width:102px;height:102px;margin-bottom:8px"></div>
+    <div id="bannerLogoBox" class="logo-frame" style="width:152px;height:152px;margin-bottom:8px"></div>
     <div id="crestBadge" class="crest">Antique Sialkot Heritage</div>
     <div style="font-size:13px;font-weight:800;color:var(--a2);letter-spacing:.4px" dir="ltr">Welcome to Sialkot Global Mart</div>
     <h1 id="heroTitle" style="font-size:19px;font-weight:800;color:var(--a2);margin-top:2px">Sialkot Global Mart</h1>
@@ -333,8 +333,8 @@ button,input,select,textarea{font:inherit;color:inherit}
       <label class="l">اپنی آئٹمز کے لیے واٹس ایپ نمبر</label>
       <input id="admWa" dir="ltr" class="f" value="923216188143">
 
-      <label class="l">کسٹم لوگو تصویر کا لنک (اختیاری)</label>
-      <input id="admLogoUrl" dir="ltr" class="f" placeholder="خالی چھوڑیں تو بلٹ-ان شاہی لوگو رہے گا">
+      <label class="l">کسٹم لوگو تصویر کا لنک (./logo.jpg یا https://...)</label>
+      <input id="admLogoUrl" dir="ltr" class="f" placeholder="./logo.jpg">
 
       <label class="l">پیمنٹ ہدایت (گاہک کو آرڈر کے وقت نظر آئے گی)</label>
       <textarea id="admPayText" rows="2" class="f">پہلے پیمنٹ بھیجیں (آرڈر کوڈ کے ساتھ) اور رسید متعلقہ سیلر کے واٹس ایپ پر بھیجیں؛ پیمنٹ کنفرم ہونے کے بعد ہی آگے کارروائی ہوگی۔</textarea>
@@ -435,7 +435,7 @@ function cleanWa(num){
 var D={
   wa:"923216188143",
   pin:"1234",
-  logoUrl:"",
+  logoUrl:"./logo.jpg",
   payText:"پہلے پیمنٹ بھیجیں (آرڈر کوڈ کے ساتھ) اور رسید متعلقہ سیلر کے واٹس ایپ پر بھیجیں؛ پیمنٹ کنفرم ہونے کے بعد ہی آگے کارروائی ہوگی۔",
   cats:[
     {id:"all",ur:"سب چیزیں",en:"All Items",ar:"كل المنتجات",zh:"全部商品"},
@@ -482,7 +482,7 @@ function renderLogos(){
 
 function loadState(){
   try{
-    var raw=localStorage.getItem("skm_proof_v3");
+    var raw=localStorage.getItem("skm_proof_v4");
     if(raw){
       var p=JSON.parse(raw);
       if(p.wa)D.wa=cleanWa(p.wa);
@@ -501,7 +501,7 @@ function loadState(){
 }
 function saveState(){
   try{
-    localStorage.setItem("skm_proof_v3",JSON.stringify({
+    localStorage.setItem("skm_proof_v4",JSON.stringify({
       wa:D.wa,pin:D.pin,logoUrl:D.logoUrl,payText:D.payText,pending:D.pending,items:D.items,lang:S.lang
     }));
   }catch(e){}
