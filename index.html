@@ -45,7 +45,7 @@ button,input,select,textarea{font:inherit;color:inherit}
   box-shadow:0 0 0 1px rgba(246,219,136,.22),0 18px 45px rgba(0,0,0,.75)
 }
 .logo-frame{
-  width:176px;height:176px;margin:0 auto 12px;
+  width:180px;height:180px;margin:0 auto 12px;
   border-radius:18px;
   border:2px solid var(--a2);
   background:#090704;
@@ -55,7 +55,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 }
 .logo-frame img,.logo-frame svg{width:100%;height:100%;object-fit:contain;display:block}
 .mini-logo{
-  width:48px;height:48px;border-radius:10px;
+  width:50px;height:50px;border-radius:10px;
   border:1.5px solid var(--a2);
   background:#090704;
   display:flex;align-items:center;justify-content:center;
@@ -127,8 +127,14 @@ button,input,select,textarea{font:inherit;color:inherit}
 }
 .ic:hover{border-color:var(--a2)}
 .ic.on{border-color:var(--a2);box-shadow:0 0 0 1px var(--a2),0 8px 22px rgba(212,175,55,.22)}
+.ic.empty-slot{border-style:dashed;opacity:.92}
+.slot-num{
+  position:absolute;top:6px;right:6px;background:rgba(9,7,4,.88);
+  border:1px solid var(--bd);color:var(--a2);font-size:10px;font-weight:800;
+  padding:1px 7px;border-radius:99px;z-index:2
+}
 .ic-pic{
-  position:relative;width:100%;height:142px;background:#090704;cursor:pointer;
+  position:relative;width:100%;height:136px;background:#090704;cursor:pointer;
   border-bottom:1px solid rgba(138,104,40,.45);overflow:hidden
 }
 .ic-pic img,.ic-pic svg{width:100%;height:100%;object-fit:cover;display:block}
@@ -139,7 +145,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 }
 .ic-b{padding:10px;display:flex;flex-direction:column;gap:4px;flex:1;cursor:pointer}
 .ic-top{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
-.ic-price{font-size:16px;font-weight:800;color:var(--a2);direction:ltr;text-align:left;letter-spacing:.3px}
+.ic-price{font-size:15px;font-weight:800;color:var(--a2);direction:ltr;text-align:left;letter-spacing:.3px}
 .ic-desc{font-size:11px;color:var(--mu);line-height:1.45}
 .ic-firm{font-size:10px;color:#b9a479}
 .ic-tools{
@@ -245,7 +251,7 @@ button,input,select,textarea{font:inherit;color:inherit}
   <div id="toast" class="ts h"></div>
 
   <section class="bx" style="text-align:center;border-color:var(--a2)">
-    <div id="bannerLogoBox" class="logo-frame" style="width:176px;height:176px;margin-bottom:8px"></div>
+    <div id="bannerLogoBox" class="logo-frame" style="width:180px;height:180px;margin-bottom:8px"></div>
     <div id="crestBadge" class="crest">Antique Sialkot Heritage</div>
     <div style="font-size:13px;font-weight:800;color:var(--a2);letter-spacing:.4px" dir="ltr">Welcome to Sialkot Global Mart</div>
     <h1 id="heroTitle" style="font-size:19px;font-weight:800;color:var(--a2);margin-top:2px">Sialkot Global Mart</h1>
@@ -255,7 +261,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 
   <section class="bx">
     <div class="r" style="margin-bottom:8px">
-      <div class="h3" style="margin:0"><span class="bar"></span><span id="catHeading">1. کیٹیگری فولڈر کھولیں</span></div>
+      <div class="h3" style="margin:0"><span class="bar"></span><span id="catHeading">1. کیٹیگری فولڈر کھولیں (ہر فولڈر میں 100 خانے)</span></div>
       <span id="selBadge" style="font-size:11px;padding:2px 9px;border-radius:99px;border:1px solid var(--bd);color:var(--a2)">0 منتخب</span>
     </div>
 
@@ -264,8 +270,8 @@ button,input,select,textarea{font:inherit;color:inherit}
     <div id="insideFolderBox">
       <div class="inside-bar">
         <div>
-          <b id="insideTitle" style="color:var(--a2);font-size:13px">📁 فولڈر: سرجیکل آلات</b>
-          <div id="insideMeta" style="font-size:11px;color:var(--mu)">اس فولڈر کی ساری تصاویر، تفصیل اور ریٹ نیچے ہیں</div>
+          <b id="insideTitle" style="color:var(--a2);font-size:13px">📁 فولڈر: ہوزری</b>
+          <div id="insideMeta" style="font-size:11px;color:var(--mu)">100 خانے دستیاب • ہر خانے میں تصویر، تفصیل اور ریٹ</div>
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap">
           <button id="addInFolderBtn" type="button" class="bt ba" style="padding:5px 9px">+ نئی چیز و تصویر</button>
@@ -278,49 +284,48 @@ button,input,select,textarea{font:inherit;color:inherit}
     </div>
 
     <div style="margin-top:12px;text-align:center">
-      <button id="toggleExpForm" type="button" class="bt ba" style="width:100%;padding:9px">+ رجسٹرڈ فرم / ایکسپورٹر اپنا سامان و پیمنٹ پروف لگوائیں (فیس: 5,000 روپے)</button>
+      <button id="toggleExpForm" type="button" class="bt ba" style="width:100%;padding:9px">+ کلائنٹ / ایکسپورٹر اپنی مکمل تفصیل و تصاویر لگوائیں (فیس: 5,000 روپے)</button>
     </div>
 
     <div id="expFormBox" class="bx h" style="background:var(--c2);border-color:var(--a2)">
-      <div class="h3"><span class="bar"></span><span id="expHeading">ایکسپورٹر / رجسٹرڈ فرم تفصیل و پیمنٹ پروف</span></div>
+      <div class="h3"><span class="bar"></span><span id="expHeading">کلائنٹ / ایکسپورٹر تفصیل، تصاویر و پیمنٹ پروف</span></div>
       <p style="font-size:11px;color:var(--mu)">
-        اپنی کیٹیگری میں فرم کی مکمل تفصیل، اپنا واٹس ایپ نمبر، پروڈکٹ، ریٹ، پروڈکٹ تصویر اور <b>5,000 روپے فیس کی پیمنٹ رسید/تصویر</b> لگائیں۔ یہ درخواست ایپ کے ایڈمن پینل میں جائے گی؛ آپ پیمنٹ کی تصویر دیکھ کر اپروو کریں گے تو لائیو ہوگی۔
+        اپنی کیٹیگری میں فرم کی مکمل تفصیل، اپنا واٹس ایپ نمبر، پروڈکٹ، مکمل تفصیل، <b>اختیاری ریٹ</b> (ریٹ لکھیں یا خالی چھوڑیں)، ایک یا زیادہ پروڈکٹ تصاویر اور <b>5,000 روپے فیس کی پیمنٹ رسید/تصویر</b> لگائیں۔
       </p>
 
-      <label class="l">فرم کا نام / پیسے بھیجنے والے کا نام *</label>
-      <input id="expFirm" class="f" placeholder="Registered Firm / Payer Name">
+      <label class="l">فرم کا نام / کلائنٹ کا نام *</label>
+      <input id="expFirm" class="f" placeholder="Registered Firm / Client Name">
 
-      <label class="l">ایکسپورٹر کا اپنا واٹس ایپ نمبر (آرڈرز اسی پر جائیں گے) *</label>
+      <label class="l">واٹس ایپ نمبر (آرڈرز اسی پر جائیں گے) *</label>
       <input id="expWa" type="tel" dir="ltr" class="f" placeholder="03xx-xxxxxxx / +923xxxxxxxxx">
 
-      <label class="l">کیٹیگری *</label>
+      <label class="l">فولڈر / کیٹیگری *</label>
       <select id="expCat" class="f">
-        <option value="surgical">Surgical Instruments (سرجیکل آلات)</option>
         <option value="hosiery">Hosiery (ہوزری)</option>
+        <option value="surgical">Surgical Instruments (سرجیکل آلات)</option>
         <option value="sports">Sports Goods (اسپورٹس / کھیل)</option>
+        <option value="martial">Martial Arts (مارشل آرٹس — بیلٹس و سوٹس)</option>
         <option value="leather">Leather Goods (چمڑے کی چیزیں)</option>
-        <option value="martial">Martial Arts (مارشل آرٹس)</option>
-        <option value="apparel">Sportswear (اسپورٹس ویئر)</option>
         <option value="craft">Musical & Craft (میوزیکل و کرافٹ)</option>
       </select>
 
-      <label class="l">پروڈکٹ / آئٹم کا نام *</label>
-      <input id="expProd" class="f" placeholder="Product Name">
+      <label class="l">پروڈکٹ / سوٹ / آئٹم کا نام *</label>
+      <input id="expProd" class="f" placeholder="Tracksuit / Surgical Scissors / Black Belt">
 
-      <label class="l">ٹوٹل ریٹ (مثلاً $10، $100، $500) *</label>
-      <input id="expPrice" dir="ltr" class="f" placeholder="$100">
+      <label class="l">ریٹ (اختیاری — قیمت لکھیں یا خالی چھوڑ دیں)</label>
+      <input id="expPrice" dir="ltr" class="f" placeholder="Optional — e.g. $45 or leave blank">
 
-      <label class="l">پروڈکٹ کی تصویر منتخب کریں *</label>
-      <input id="expImgFile" type="file" accept="image/*" class="f">
-      <input id="expImgUrl" dir="ltr" class="f" placeholder="https://... (اختیاری لنک)">
+      <label class="l">مکمل تفصیل (کوالٹی، فیبرک، سائز، رنگ یا ماڈل کی تفصیل) *</label>
+      <textarea id="expDesc" rows="3" class="f" placeholder="Complete quality, fabric, size, color, belt/item details..."></textarea>
+
+      <label class="l">پروڈکٹ کی تصاویر منتخب کریں (ایک یا زیادہ چن سکتے ہیں) *</label>
+      <input id="expImgFile" type="file" accept="image/*" multiple class="f">
+      <input id="expImgUrl" dir="ltr" class="f" placeholder="https://... (اختیاری تصویر لنک)">
 
       <label class="l">پیمنٹ پروف / رسید کی تصویر (5,000 روپے فیس) *</label>
       <input id="expProofFile" type="file" accept="image/*" class="f">
 
-      <label class="l">فرم و ایکسپورٹ تفصیل *</label>
-      <textarea id="expDesc" rows="2" class="f" placeholder="Registration, capacity, export details..."></textarea>
-
-      <button id="sendExpReq" type="button" class="bt bg" style="width:100%;padding:10px;margin-top:10px">📤 پروف اور تفصیل ایڈمن اپروول کے لیے بھیجیں</button>
+      <button id="sendExpReq" type="button" class="bt bg" style="width:100%;padding:10px;margin-top:10px">📤 مکمل تفصیل، تصاویر و پروف بھیجیں</button>
     </div>
   </section>
 
@@ -367,13 +372,13 @@ button,input,select,textarea{font:inherit;color:inherit}
 <div id="picModal" class="md h">
   <div class="lightbox-box">
     <div class="r">
-      <b id="lbTitle" style="color:var(--a2);font-size:14px">تصویر و تفصیل</b>
+      <b id="lbTitle" style="color:var(--a2);font-size:14px">تصویر و مکمل تفصیل</b>
       <button id="closePicModal" type="button" style="background:none;border:none;font-size:18px;cursor:pointer">✕</button>
     </div>
     <div id="lbStage" class="lightbox-stage"></div>
     <div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:8px">
       <span id="lbFolderTag" class="folder-badge"></span>
-      <b id="lbPrice" style="font-size:17px;color:var(--a2);direction:ltr"></b>
+      <b id="lbPrice" style="font-size:16px;color:var(--a2);direction:ltr"></b>
     </div>
     <p id="lbDesc" style="font-size:12px;color:var(--mu);margin-top:6px"></p>
     <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap">
@@ -387,7 +392,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 <div id="admModal" class="md h">
   <div class="bx" style="width:100%;max-width:430px;border-color:var(--a2);margin:0;max-height:90vh;overflow-y:auto">
     <div class="r">
-      <b id="admTitle" style="color:var(--a2)">ایڈمن پینل (فولڈرز، تصاویر، ریٹ و اپروول)</b>
+      <b id="admTitle" style="color:var(--a2)">ایڈمن پینل (100 خانے، تصاویر، ریٹ و اپروول)</b>
       <button id="closeAdm" type="button" style="background:none;border:none;font-size:18px;cursor:pointer">✕</button>
     </div>
 
@@ -400,47 +405,48 @@ button,input,select,textarea{font:inherit;color:inherit}
     </form>
 
     <div id="admPanel" class="h">
-      <b style="font-size:13px;color:var(--a2);display:block;margin-top:8px">پینڈنگ ایکسپورٹر درخواستیں (پیمنٹ پروف تصویر کے ساتھ)</b>
+      <b style="font-size:13px;color:var(--a2);display:block;margin-top:8px">پینڈنگ کلائنٹ / ایکسپورٹر درخواستیں</b>
       <div id="pendingList"></div>
 
       <hr style="border:none;border-top:1px solid var(--bd);margin:12px 0">
-      <b style="font-size:13px;color:var(--a2);display:block">کسی فولڈر میں ایک ساتھ کئی آئٹمز و ریٹ ڈالیں</b>
+      <b style="font-size:13px;color:var(--a2);display:block">کسی فولڈر میں ایک ساتھ کئی خانے بھریں</b>
       <label class="l">فولڈر منتخب کریں</label>
       <select id="bulkCat" class="f">
-        <option value="surgical">سرجیکل آلات (Surgical Instruments)</option>
         <option value="hosiery">ہوزری (Hosiery)</option>
+        <option value="surgical">سرجیکل آلات (Surgical Instruments)</option>
         <option value="sports">کھیلوں کا سامان (Sports Goods)</option>
-        <option value="leather">چمڑے کی چیزیں (Leather Goods)</option>
         <option value="martial">مارشل آرٹس (Martial Arts)</option>
-        <option value="apparel">اسپورٹس ویئر (Sportswear)</option>
+        <option value="leather">چمڑے کی چیزیں (Leather Goods)</option>
         <option value="craft">میوزیکل و کرافٹ (Musical & Craft)</option>
       </select>
-      <label class="l">ہر لائن میں: نام | ریٹ | تفصیل</label>
-      <textarea id="bulkItemsInput" rows="4" class="f" dir="ltr" placeholder="Artery Forceps 6 inch | $45 | Stainless steel surgical forceps&#10;Cotton Crew Socks 12 Pairs | $18 | Breathable combed cotton hosiery&#10;Match Football Size 5 | $25 | Hand-stitched Sialkot sports ball"></textarea>
-      <button id="addBulkBtn" type="button" class="bt bg" style="width:100%;padding:9px;margin-top:8px">+ تمام آئٹمز فولڈر میں ڈالیں</button>
+      <label class="l">ہر لائن میں: نام | ریٹ (اختیاری) | تفصیل</label>
+      <textarea id="bulkItemsInput" rows="4" class="f" dir="ltr" placeholder="Fleece Tracksuit Set 1 | $45 | Brushed fleece fabric, export stitching&#10;Black Belt 100% Cotton | | Heavy stitched martial arts belt (rate optional)&#10;Surgical Scissor 7 inch | $48 | Stainless steel medical grade"></textarea>
+      <button id="addBulkBtn" type="button" class="bt bg" style="width:100%;padding:9px;margin-top:8px">+ تمام خانے فولڈر میں بھریں</button>
 
       <hr style="border:none;border-top:1px solid var(--bd);margin:12px 0">
-      <b style="font-size:13px;color:var(--a2);display:block">ایک نئی چیز، تصویر، ریٹ و تفصیل شامل کریں</b>
+      <b style="font-size:13px;color:var(--a2);display:block">کسی خانے میں نئی تفصیل، ریٹ و تصویر ڈالیں</b>
 
       <label class="l">فولڈر</label>
       <select id="newCat" class="f">
-        <option value="surgical">سرجیکل آلات (Surgical Instruments)</option>
         <option value="hosiery">ہوزری (Hosiery)</option>
+        <option value="surgical">سرجیکل آلات (Surgical Instruments)</option>
         <option value="sports">کھیلوں کا سامان (Sports Goods)</option>
-        <option value="leather">چمڑے کی چیزیں (Leather Goods)</option>
         <option value="martial">مارشل آرٹس (Martial Arts)</option>
-        <option value="apparel">اسپورٹس ویئر (Sportswear)</option>
+        <option value="leather">چمڑے کی چیزیں (Leather Goods)</option>
         <option value="craft">میوزیکل و کرافٹ (Musical & Craft)</option>
       </select>
 
-      <label class="l">چیز کا نام</label>
-      <input id="newName" class="f" placeholder="Item Name">
+      <label class="l">خانہ نمبر (1 سے 100 تک — یا خالی چھوڑیں)</label>
+      <input id="newSlot" type="number" min="1" max="100" dir="ltr" class="f" placeholder="1 - 100">
 
-      <label class="l">ٹوٹل ریٹ (مثلاً $10، $100، $500)</label>
-      <input id="newPrice" dir="ltr" class="f" placeholder="$100">
+      <label class="l">چیز / سوٹ / آئٹم کا نام *</label>
+      <input id="newName" class="f" placeholder="Tracksuit / Scissor / Belt / Item Name">
 
-      <label class="l">چیز کی تفصیل</label>
-      <input id="newDesc" class="f" placeholder="Material, size, packing or export details...">
+      <label class="l">ریٹ (اختیاری — قیمت لکھیں یا خالی چھوڑ دیں)</label>
+      <input id="newPrice" dir="ltr" class="f" placeholder="Optional — e.g. $50 or leave blank">
+
+      <label class="l">مکمل تفصیل (کوالٹی، فیبرک، سائز، رنگ یا تفصیل)</label>
+      <input id="newDesc" class="f" placeholder="Quality, material, size, color or details...">
 
       <label class="l">فرم کا نام (اختیاری)</label>
       <input id="newFirm" class="f" placeholder="Sialkot Export">
@@ -449,7 +455,7 @@ button,input,select,textarea{font:inherit;color:inherit}
       <input id="newImgFile" type="file" accept="image/*" class="f">
       <input id="newImgUrl" dir="ltr" class="f" placeholder="https://... (اختیاری)">
 
-      <button id="addItemBtn" type="button" class="bt br" style="width:100%;padding:9px;margin-top:9px">+ فولڈر میں شامل کریں</button>
+      <button id="addItemBtn" type="button" class="bt br" style="width:100%;padding:9px;margin-top:9px">+ خانے میں محفوظ کریں</button>
 
       <hr style="border:none;border-top:1px solid var(--bd);margin:12px 0">
       <label class="l">نیا ایڈمن پن تبدیل کریں (اختیاری)</label>
@@ -458,8 +464,8 @@ button,input,select,textarea{font:inherit;color:inherit}
       <label class="l">اپنی آئٹمز کے لیے واٹس ایپ نمبر</label>
       <input id="admWa" dir="ltr" class="f" value="923216188143">
 
-      <label class="l">کسٹم لوگو تصویر کا لنک (اختیاری)</label>
-      <input id="admLogoUrl" dir="ltr" class="f" placeholder="خالی چھوڑیں تو بلٹ-ان لوگو رہے گا">
+      <label class="l">لوگو تصویر کا لنک (ایپ کے اوپر دکھانے کے لیے)</label>
+      <input id="admLogoUrl" dir="ltr" class="f" value="./logo.jpg" placeholder="./logo.jpg">
 
       <label class="l">پیمنٹ ہدایت (گاہک کو آرڈر کے وقت نظر آئے گی)</label>
       <textarea id="admPayText" rows="2" class="f">پہلے پیمنٹ بھیجیں (آرڈر کوڈ کے ساتھ) اور رسید متعلقہ سیلر کے واٹس ایپ پر بھیجیں؛ پیمنٹ کنفرم ہونے کے بعد ہی آگے کارروائی ہوگی۔</textarea>
@@ -470,7 +476,7 @@ button,input,select,textarea{font:inherit;color:inherit}
       </div>
 
       <div style="margin-top:12px">
-        <b style="font-size:12px;color:var(--mu)">موجودہ آئٹمز (تصویر، ریٹ بدلیں یا ڈیلیٹ کریں):</b>
+        <b style="font-size:12px;color:var(--mu)">بھرے گئے خانے (تصویر، ریٹ بدلیں یا خالی کریں):</b>
         <div id="admItemList"></div>
       </div>
     </div>
@@ -478,13 +484,14 @@ button,input,select,textarea{font:inherit;color:inherit}
 </div>
 
 <nav class="nv">
-  <button id="navShop" type="button"><span>📁</span><span id="nv1">فولڈرز</span></button>
+  <button id="navShop" type="button"><span>📁</span><span id="nv1">100 خانے</span></button>
   <button id="navOrd" type="button"><span>📝</span><span id="nv2">آرڈر</span></button>
 </nav>
 
 <script>
 (function(){
 var $=function(id){return document.getElementById(id);};
+var SLOTS_PER_FOLDER=100;
 
 var EMBLEM_SVG='<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">'+
   '<defs>'+
@@ -530,17 +537,18 @@ function makeArt(kind,title,sub){
   }else if(kind==="hosiery"){
     icon='<path d="M125 46H172V104L196 126C201 131 198 140 190 140H154L125 108Z" fill="#2b1f0e" stroke="#f6db88" stroke-width="2.5" stroke-linejoin="round"/>'+
       '<line x1="125" y1="58" x2="172" y2="58" stroke="#d4af37" stroke-width="2"/>'+
-      '<line x1="125" y1="66" x2="172" y2="66" stroke="#d4af37" stroke-width="2"/>'+
-      '<path d="M158 106L184 128" stroke="#f6db88" stroke-width="2" stroke-linecap="round"/>';
+      '<line x1="125" y1="66" x2="172" y2="66" stroke="#d4af37" stroke-width="2"/>';
   }else if(kind==="sports"){
     icon='<circle cx="132" cy="92" r="34" fill="#23190b" stroke="#f6db88" stroke-width="2.8"/>'+
       '<polygon points="132,74 146,85 141,103 123,103 118,85" fill="#d4af37" fill-opacity=".35" stroke="#f6db88" stroke-width="1.8"/>'+
-      '<path d="M188 54L216 126" stroke="#f6db88" stroke-width="8" stroke-linecap="round"/>'+
-      '<line x1="184" y1="68" x2="195" y2="64" stroke="#161003" stroke-width="2.5"/>';
+      '<path d="M188 54L216 126" stroke="#f6db88" stroke-width="8" stroke-linecap="round"/>';
+  }else if(kind==="martial"){
+    icon='<rect x="115" y="48" width="90" height="78" rx="8" fill="#23190b" stroke="#f6db88" stroke-width="2.4"/>'+
+      '<rect x="115" y="86" width="90" height="12" fill="#991b1b" stroke="#f6db88" stroke-width="1.5"/>'+
+      '<path d="M160 98L146 124M160 98L174 124" stroke="#f6db88" stroke-width="3" stroke-linecap="round"/>';
   }else{
     icon='<rect x="112" y="54" width="96" height="72" rx="12" fill="#23190b" stroke="#f6db88" stroke-width="2.5"/>'+
-      '<path d="M138 54V43C138 38 182 38 182 43V54" stroke="#d4af37" stroke-width="2.5" fill="none"/>'+
-      '<circle cx="160" cy="90" r="14" stroke="#f6db88" stroke-width="2.2" fill="none"/>';
+      '<path d="M138 54V43C138 38 182 38 182 43V54" stroke="#d4af37" stroke-width="2.5" fill="none"/>';
   }
   return '<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">'+
     '<defs><linearGradient id="g_'+kind+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="'+bg1+'"/><stop offset="100%" stop-color="'+bg2+'"/></linearGradient></defs>'+
@@ -568,72 +576,117 @@ function cleanWa(num){
 var D={
   wa:"923216188143",
   pin:"1234",
-  logoUrl:"",
+  logoUrl:"./logo.jpg",
   payText:"پہلے پیمنٹ بھیجیں (آرڈر کوڈ کے ساتھ) اور رسید متعلقہ سیلر کے واٹس ایپ پر بھیجیں؛ پیمنٹ کنفرم ہونے کے بعد ہی آگے کارروائی ہوگی۔",
   folders:[
-    {id:"surgical",ur:"سرجیکل آلات",en:"Surgical Instruments",note:"ہسپتال، کلینک اور ڈینٹل سرجیکل آلات کی مکمل تفصیل، تصویر اور ریٹ"},
-    {id:"hosiery",ur:"ہوزری",en:"Hosiery",note:"جرابیں، تھرمل سیٹس اور نِٹ ویئر ہوزری کی ساری تصاویر، تفصیل اور ریٹ"},
-    {id:"sports",ur:"کھیلوں کا سامان (اسپورٹس)",en:"Sports Goods",note:"فٹ بال، کرکٹ، جم اور اسپورٹس آئٹمز کی ساری تصاویر، تفصیل اور ریٹ"},
-    {id:"leather",ur:"چمڑے کی چیزیں",en:"Leather Goods",note:"جیکٹس، بیگز اور لیدر ایکسپورٹ آئٹمز کی تفصیل اور ریٹ"},
-    {id:"martial",ur:"مارشل آرٹس",en:"Martial Arts",note:"یونیفارم، گلوز اور فائٹ گیئر کی تفصیل اور ریٹ"},
-    {id:"craft",ur:"میوزیکل و کرافٹ",en:"Musical & Craft",note:"ہینڈ کرافٹ اور میوزیکل آئٹمز کی تفصیل اور ریٹ"}
+    {id:"hosiery",ur:"ہوزری",en:"Hosiery",note:"100 خانے • جرابیں، ٹریک سوٹس، نِٹ ویئر، کوالٹی تفصیل، تصویر اور ریٹ"},
+    {id:"surgical",ur:"سرجیکل آلات",en:"Surgical Instruments",note:"100 خانے • کینچی، سیزر، ٹیوزر، فورسپس، ڈینٹل آلات اور تفصیل"},
+    {id:"sports",ur:"کھیلوں کا سامان (اسپورٹس)",en:"Sports Goods",note:"100 خانے • فٹ بال، کرکٹ، گلوز، اسپورٹس آئٹمز، تفصیل اور ریٹ"},
+    {id:"martial",ur:"مارشل آرٹس",en:"Martial Arts",note:"100 خانے • بلیک، بلیو، گرین بیلٹس، مارشل آرٹس سوٹس اور تفصیل"},
+    {id:"leather",ur:"چمڑے کی چیزیں",en:"Leather Goods",note:"100 خانے • لیدر جیکٹس، بیگز، گلوز، تفصیل اور ریٹ"},
+    {id:"craft",ur:"میوزیکل و کرافٹ",en:"Musical & Craft",note:"100 خانے • کرافٹ، میوزیکل آئٹمز، تفصیل اور ریٹ"}
   ],
   pending:[],
   items:[
-    {id:"sg1",cat:"surgical",firm:"Sialkot Surgical Works",wa:"923216188143",name:"Metzenbaum Scissors 7\"",price:"$48",desc:"اعلیٰ معیار اسٹینلیس اسٹیل، سرجیکل ٹشو کٹنگ کے لیے تیار، ایکسپورٹ پیکنگ۔",art:makeArt("surgical","Metzenbaum Scissors 7\"","Surgical Instruments")},
-    {id:"sg2",cat:"surgical",firm:"Sialkot Surgical Works",wa:"923216188143",name:"Kelly Hemostatic Forceps",price:"$36",desc:"مضبوط لاکنگ گرپ، آٹو کلو ایبل اسٹینلیس اسٹیل، کلینک و او ٹی کے لیے۔",art:makeArt("surgical","Kelly Hemostatic Forceps","Surgical Instruments")},
-    {id:"sg3",cat:"surgical",firm:"Sialkot Surgical Works",wa:"923216188143",name:"Mayo Needle Holder 6\"",price:"$42",desc:"ٹنگسٹن کاربائیڈ جاز، ٹانکے لگانے کے دوران مضبوط گرفت اور درست بیلنس۔",art:makeArt("surgical","Mayo Needle Holder 6\"","Surgical Instruments")},
-    {id:"sg4",cat:"surgical",firm:"Sialkot Surgical Works",wa:"923216188143",name:"Complete Minor Surgery Kit",price:"$240",desc:"18 ضروری سرجیکل آلات کا مکمل سیٹ، صاف ٹرے اور کسٹم ایکسپورٹ کیس میں۔",art:makeArt("surgical","Minor Surgery Kit","Surgical Instruments")},
+    {id:"hs1",cat:"hosiery",slot:1,firm:"Sialkot Hosiery House",wa:"923216188143",name:"Combed Cotton Crew Socks",price:"$18",desc:"خالص سوتی دھاگا، 12 جوڑوں کا بنڈل، مضبوط ربڑ کف، روزمرہ اور ایکسپورٹ کوالٹی۔",art:makeArt("hosiery","Combed Cotton Crew Socks","Hosiery • Slot #1")},
+    {id:"hs2",cat:"hosiery",slot:2,firm:"Sialkot Hosiery House",wa:"923216188143",name:"Fleece Tracksuit Set",price:"$45",desc:"نرم فلیس فیبرک، صاف سلائی، جیکٹ اور ٹراؤزر سیٹ، مختلف سائز اور رنگوں میں۔",art:makeArt("hosiery","Fleece Tracksuit Set","Hosiery • Slot #2")},
+    {id:"hs3",cat:"hosiery",slot:3,firm:"Sialkot Hosiery House",wa:"923216188143",name:"Thermal Winter Hosiery Set",price:"$35",desc:"سردیوں کے لیے گرم اندرونی تہہ، موٹی بنائی اور پائیدار ہوزری سیٹ۔",art:makeArt("hosiery","Thermal Winter Hosiery Set","Hosiery • Slot #3")},
 
-    {id:"hs1",cat:"hosiery",firm:"Sialkot Hosiery House",wa:"923216188143",name:"Combed Cotton Crew Socks",price:"$18",desc:"12 جوڑوں کا بنڈل، نرم سوتی دھاگا، پائیدار ربڑ کف اور آرام دہ فٹنگ۔",art:makeArt("hosiery","Combed Cotton Crew Socks","Hosiery")},
-    {id:"hs2",cat:"hosiery",firm:"Sialkot Hosiery House",wa:"923216188143",name:"Thermal Winter Hosiery Set",price:"$35",desc:"سرد موسم کے لیے گرم اندرونی تہہ، موٹی بنائی اور طویل عرصہ چلنے والا فیبرک۔",art:makeArt("hosiery","Thermal Winter Hosiery Set","Hosiery")},
-    {id:"hs3",cat:"hosiery",firm:"Sialkot Hosiery House",wa:"923216188143",name:"Sports Ankle Socks Pack",price:"$22",desc:"رننگ اور ٹریننگ کے لیے کشن تلوہ، پسینہ جذب کرنے والا کاٹن بلینڈ۔",art:makeArt("hosiery","Sports Ankle Socks Pack","Hosiery")},
-    {id:"hs4",cat:"hosiery",firm:"Sialkot Hosiery House",wa:"923216188143",name:"Knitwear Hosiery Lot",price:"$65",desc:"مکس ہوزری ایکسپورٹ لاٹ، مختلف سائز اور رنگ، ہول سیل ریٹ کے ساتھ۔",art:makeArt("hosiery","Knitwear Hosiery Lot","Hosiery")},
+    {id:"sg1",cat:"surgical",slot:1,firm:"Sialkot Surgical Works",wa:"923216188143",name:"Surgical Scissors (Metzenbaum)",price:"$48",desc:"میڈیکل گریڈ اسٹینلیس اسٹیل کینچی، صاف کٹنگ ایج، کلینک اور ایکسپورٹ کے لیے۔",art:makeArt("surgical","Surgical Scissors","Surgical • Slot #1")},
+    {id:"sg2",cat:"surgical",slot:2,firm:"Sialkot Surgical Works",wa:"923216188143",name:"Precision Tweezers & Forceps",price:"$36",desc:"باریک ٹِپ ٹیوزر اور فورسپس، مضبوط گرپ اور آٹو کلو ایبل فنش۔",art:makeArt("surgical","Tweezers & Forceps","Surgical • Slot #2")},
+    {id:"sg3",cat:"surgical",slot:3,firm:"Sialkot Surgical Works",wa:"923216188143",name:"Dental & Surgical Instrument Set",price:"$195",desc:"ڈینٹل اور سرجیکل آلات کا سیٹ، محفوظ کیس اور مکمل تفصیل کے ساتھ۔",art:makeArt("surgical","Dental & Surgical Set","Surgical • Slot #3")},
 
-    {id:"sp1",cat:"sports",firm:"Sialkot Sports Export",wa:"923216188143",name:"Hand-Stitched Match Football",price:"$25",desc:"سائز 5 ہینڈ اسٹیچڈ فٹ بال، مضبوط لیڈر/PU ٹیکسچر، میچ اور پریکٹس کے لیے۔",art:makeArt("sports","Hand-Stitched Football","Sports Goods")},
-    {id:"sp2",cat:"sports",firm:"Sialkot Sports Export",wa:"923216188143",name:"Kashmir Willow Cricket Bat",price:"$55",desc:"متوازن وزن، مضبوط ہینڈل اور صاف اسٹروک کے لیے تیار کرکٹ بیٹ۔",art:makeArt("sports","Cricket Bat","Sports Goods")},
-    {id:"sp3",cat:"sports",firm:"Sialkot Sports Export",wa:"923216188143",name:"Pro Boxing & Training Gloves",price:"$44",desc:"کلائی کی مضبوط سپورٹ اور شاک ایبزربنگ فوم پیڈنگ کے ساتھ ٹریننگ گلوز۔",art:makeArt("sports","Pro Training Gloves","Sports Goods")},
-    {id:"sp4",cat:"sports",firm:"Sialkot Sports Export",wa:"923216188143",name:"Complete Team Sports Pack",price:"$120",desc:"فٹ بال، کونز، ایجیلٹی لیڈر اور کٹ بیگ پر مشتمل مکمل اسپورٹس پیک۔",art:makeArt("sports","Team Sports Pack","Sports Goods")},
+    {id:"sp1",cat:"sports",slot:1,firm:"Sialkot Sports Export",wa:"923216188143",name:"Hand-Stitched Match Football",price:"$25",desc:"سائز 5 فٹ بال، مضبوط سلائی اور باؤنس، میچ اور پریکٹس کے لیے۔",art:makeArt("sports","Match Football","Sports • Slot #1")},
+    {id:"sp2",cat:"sports",slot:2,firm:"Sialkot Sports Export",wa:"923216188143",name:"Pro Cricket Bat & Training Gear",price:"$75",desc:"متوازن کرکٹ بیٹ اور اسپورٹس گیئر، مضبوط گرپ اور صاف فنش۔",art:makeArt("sports","Cricket & Sports Gear","Sports • Slot #2")},
 
-    {id:"lt1",cat:"leather",firm:"Sialkot Leather Craft",wa:"923216188143",name:"Classic Leather Jacket",price:"$150",desc:"مضبوط چمڑے کی سلائی، زپ اور انر لائنگ کے ساتھ کلاسک جیکٹ۔",art:makeArt("leather","Classic Leather Jacket","Leather Goods")},
-    {id:"lt2",cat:"leather",firm:"Sialkot Leather Craft",wa:"923216188143",name:"Executive Leather Bag",price:"$85",desc:"سفر اور آفس کے لیے چمڑے کا بیگ، مضبوط ہینڈل اور اندرونی خانے۔",art:makeArt("leather","Executive Leather Bag","Leather Goods")},
+    {id:"ma1",cat:"martial",slot:1,firm:"Sialkot Martial Gear",wa:"923216188143",name:"Martial Arts Uniform Suit",price:"$40",desc:"مضبوط کاٹن/کینوس مارشل آرٹس سوٹ، آرام دہ کٹ اور ڈبل سلائی۔",art:makeArt("martial","Martial Arts Suit","Martial Arts • Slot #1")},
+    {id:"ma2",cat:"martial",slot:2,firm:"Sialkot Martial Gear",wa:"923216188143",name:"Black, Blue & Green Belts",price:"",desc:"بلیک، بلیو اور گرین بیلٹس کی مختلف لمبائیاں اور سلائی کوالٹی (ریٹ آپشنل)۔",art:makeArt("martial","Black • Blue • Green Belts","Martial Arts • Slot #2")},
 
-    {id:"ma1",cat:"martial",firm:"Sialkot Martial Gear",wa:"923216188143",name:"Martial Arts Uniform Set",price:"$40",desc:"مضبوط کپڑا، آسان حرکت اور ٹریننگ کے لیے تیار مکمل یونیفارم۔",art:makeArt("sports","Martial Arts Uniform","Martial Arts")},
-
-    {id:"cr1",cat:"craft",firm:"Sialkot Heritage Craft",wa:"923216188143",name:"Brass & Wood Heritage Piece",price:"$95",desc:"سیالکوٹ کے کاریگروں کا تیار کردہ روایتی ڈیکور اور کرافٹ پیس۔",art:makeArt("craft","Brass & Wood Craft","Musical & Craft")}
+    {id:"lt1",cat:"leather",slot:1,firm:"Sialkot Leather Craft",wa:"923216188143",name:"Heritage Leather Jacket",price:"$150",desc:"مضبوط چمڑے کی سلائی، پائیدار زپ اور آرام دہ انر کے ساتھ جیکٹ۔",art:makeArt("leather","Leather Jacket","Leather • Slot #1")},
+    {id:"cr1",cat:"craft",slot:1,firm:"Sialkot Heritage Craft",wa:"923216188143",name:"Handcrafted Heritage Piece",price:"$95",desc:"سیالکوٹ کے کاریگروں کا تیار کردہ کرافٹ اور ڈیکور آئٹم۔",art:makeArt("craft","Heritage Craft","Craft • Slot #1")}
   ]
 };
 
 var T={
-  ur:{dir:"rtl",crest:"Antique Sialkot Heritage",brand:"Sialkot Global Mart",sub:"سیالکوٹ کی ہر خاص چیز — دنیا بھر کے لیے",heroT:"Sialkot Global Mart",heroD:"سیالکوٹ سے دنیا بھر میں آرڈر کریں۔ ٹوٹل ریٹ واضح، پیمنٹ پہلے، اور متعلقہ ایکسپورٹر کے واٹس ایپ پر آرڈر۔",prepay:"⚠️ پہلے پیمنٹ ہوگی، پھر آگے کا کام شروع ہوگا۔",catH:"1. فولڈر کھولیں (سرجیکل / ہوزری / اسپورٹس)",sel:"منتخب",ordH:"2. آرڈر کی تفصیل",name:"آپ کا نام *",phone:"واٹس ایپ / فون *",city:"ملک / شہر *",addr:"مکمل پتہ *",note:"مزید تفصیل (سائز / رنگ / مقدار)",prev:"آرڈر پیغام:",copy:"کاپی",send:"💬 واٹس ایپ پر آرڈر بھیجیں",nv1:"فولڈرز",nv2:"آرڈر"},
-  en:{dir:"ltr",crest:"Antique Sialkot Heritage",brand:"Sialkot Global Mart",sub:"Everything From Sialkot — Worldwide",heroT:"Sialkot Global Mart",heroD:"Order directly from Sialkot anywhere in the world. Clear total price, payment first, order goes to seller WhatsApp.",prepay:"⚠️ Payment is required first before order processing begins.",catH:"1. Open Folder (Surgical / Hosiery / Sports)",sel:"selected",ordH:"2. Order Details",name:"Your Name *",phone:"WhatsApp / Phone *",city:"Country & City *",addr:"Full Address *",note:"Details (Size / Color / Qty)",prev:"Order Message:",copy:"Copy",send:"💬 Send Order on WhatsApp",nv1:"Folders",nv2:"Order"},
-  ar:{dir:"rtl",crest:"تراث سيالكوت العريق",brand:"Sialkot Global Mart",sub:"كل منتجات سيالكوت — إلى جميع أنحاء العالم",heroT:"Sialkot Global Mart",heroD:"اطلب مباشرة من سيالكوت إلى أي مكان في العالم. السعر الإجمالي واضح والدفع أولاً.",prepay:"⚠️ يتم الدفع أولاً قبل البدء في تنفيذ الطلب.",catH:"1. افتح المجلد (جراحي / جوارب / رياضي)",sel:"محدد",ordH:"2. تفاصيل الطلب",name:"الاسم *",phone:"واتساب / الهاتف *",city:"الدولة والمدينة *",addr:"العنوان الكامل *",note:"ملاحظات (المقاس / اللون / الكمية)",prev:"نص الطلب:",copy:"نسخ",send:"💬 إرسال الطلب عبر واتساب",nv1:"المجلدات",nv2:"الطلب"},
-  zh:{dir:"ltr",crest:"锡亚尔科特古典匠心",brand:"Sialkot Global Mart",sub:"源自锡亚尔科特 — 全球直邮",heroT:"Sialkot Global Mart",heroD:"从锡亚尔科特向全球下单。一口价清晰透明，先付款后处理。",prepay:"⚠️ 需先完成付款，随后才会开始处理订单。",catH:"1. 打开文件夹（外科 / 针织 / 运动）",sel:"已选",ordH:"2. 订单信息",name:"您的姓名 *",phone:"WhatsApp / 电话 *",city:"国家与城市 *",addr:"详细地址 *",note:"备注（尺码 / 颜色 / 数量）",prev:"订单消息：",copy:"复制",send:"💬 通过 WhatsApp 发送订单",nv1:"文件夹",nv2:"下单"}
+  ur:{dir:"rtl",crest:"Antique Sialkot Heritage",brand:"Sialkot Global Mart",sub:"سیالکوٹ کی ہر خاص چیز — دنیا بھر کے لیے",heroT:"Sialkot Global Mart",heroD:"سیالکوٹ سے دنیا بھر میں آرڈر کریں۔ ٹوٹل ریٹ واضح، پیمنٹ پہلے، اور متعلقہ ایکسپورٹر کے واٹس ایپ پر آرڈر۔",prepay:"⚠️ پہلے پیمنٹ ہوگی، پھر آگے کا کام شروع ہوگا۔",catH:"1. فولڈر کھولیں (ہر فولڈر میں 100 خانے)",sel:"منتخب",ordH:"2. آرڈر کی تفصیل",name:"آپ کا نام *",phone:"واٹس ایپ / فون *",city:"ملک / شہر *",addr:"مکمل پتہ *",note:"مزید تفصیل (سائز / رنگ / مقدار)",prev:"آرڈر پیغام:",copy:"کاپی",send:"💬 واٹس ایپ پر آرڈر بھیجیں",nv1:"100 خانے",nv2:"آرڈر"},
+  en:{dir:"ltr",crest:"Antique Sialkot Heritage",brand:"Sialkot Global Mart",sub:"Everything From Sialkot — Worldwide",heroT:"Sialkot Global Mart",heroD:"Order directly from Sialkot anywhere in the world. Clear total price, payment first, order goes to seller WhatsApp.",prepay:"⚠️ Payment is required first before order processing begins.",catH:"1. Open Folder (100 Slots Per Folder)",sel:"selected",ordH:"2. Order Details",name:"Your Name *",phone:"WhatsApp / Phone *",city:"Country & City *",addr:"Full Address *",note:"Details (Size / Color / Qty)",prev:"Order Message:",copy:"Copy",send:"💬 Send Order on WhatsApp",nv1:"100 Slots",nv2:"Order"},
+  ar:{dir:"rtl",crest:"تراث سيالكوت العريق",brand:"Sialkot Global Mart",sub:"كل منتجات سيالكوت — إلى جميع أنحاء العالم",heroT:"Sialkot Global Mart",heroD:"اطلب مباشرة من سيالكوت إلى أي مكان في العالم. السعر الإجمالي واضح والدفع أولاً.",prepay:"⚠️ يتم الدفع أولاً قبل البدء في تنفيذ الطلب.",catH:"1. افتح المجلد (100 خانة لكل مجلد)",sel:"محدد",ordH:"2. تفاصيل الطلب",name:"الاسم *",phone:"واتساب / الهاتف *",city:"الدولة والمدينة *",addr:"العنوان الكامل *",note:"ملاحظات (المقاس / اللون / الكمية)",prev:"نص الطلب:",copy:"نسخ",send:"💬 إرسال الطلب عبر واتساب",nv1:"100 خانة",nv2:"الطلب"},
+  zh:{dir:"ltr",crest:"锡亚尔科特古典匠心",brand:"Sialkot Global Mart",sub:"源自锡亚尔科特 — 全球直邮",heroT:"Sialkot Global Mart",heroD:"从锡亚尔科特向全球下单。一口价清晰透明，先付款后处理。",prepay:"⚠️ 需先完成付款，随后才会开始处理订单。",catH:"1. 打开文件夹（每个文件夹100个格子）",sel:"已选",ordH:"2. 订单信息",name:"您的姓名 *",phone:"WhatsApp / 电话 *",city:"国家与城市 *",addr:"详细地址 *",note:"备注（尺码 / 颜色 / 数量）",prev:"订单消息：",copy:"复制",send:"💬 通过 WhatsApp 发送订单",nv1:"100格",nv2:"下单"}
 };
 
 var S={
   lang:"ur",
-  folder:"surgical",
+  folder:"hosiery",
   showFolders:true,
-  picked:new Set(["sg1"]),
+  picked:new Set(["hs1"]),
   orderCode:genCode(),
-  imgTargetIdx:null,
-  lbIdx:null
+  imgTargetSlotKey:null,
+  lbSlotKey:null
 };
 
 function genCode(){return "SKT-"+Math.floor(100000+Math.random()*900000);}
 
+function getFolderSlots(catId){
+  var fObj=D.folders.find(function(x){return x.id===catId;})||D.folders[0];
+  var filled=D.items.filter(function(x){return x.cat===catId;});
+  var bySlot={};
+  var overflow=[];
+
+  filled.forEach(function(it){
+    var sNum=Number(it.slot);
+    if(sNum>=1&&sNum<=SLOTS_PER_FOLDER&&!bySlot[sNum]){
+      bySlot[sNum]=it;
+    }else{
+      overflow.push(it);
+    }
+  });
+
+  var nextFree=1;
+  overflow.forEach(function(it){
+    while(nextFree<=SLOTS_PER_FOLDER&&bySlot[nextFree])nextFree++;
+    if(nextFree<=SLOTS_PER_FOLDER){
+      it.slot=nextFree;
+      bySlot[nextFree]=it;
+      nextFree++;
+    }
+  });
+
+  var out=[];
+  for(var n=1;n<=SLOTS_PER_FOLDER;n++){
+    if(bySlot[n]){
+      out.push({slot:n,filled:true,item:bySlot[n]});
+    }else{
+      out.push({
+        slot:n,
+        filled:false,
+        item:{
+          id:"empty_"+catId+"_"+n,
+          cat:catId,
+          slot:n,
+          firm:fObj.ur,
+          wa:D.wa,
+          name:"خانہ #"+n+" ("+(fObj[S.lang]||fObj.ur)+")",
+          price:"",
+          desc:"خالی خانہ — تصویر، تفصیل یا ریٹ لگانے کے لیے ٹیپ کریں۔",
+          img:"",
+          art:makeArt(catId,"Slot #"+n+" — "+(fObj[S.lang]||fObj.ur),"100 Slots Folder")
+        }
+      });
+    }
+  }
+  return out;
+}
+
 function renderVisual(it){
   if(it.img){
-    return '<img src="'+it.img+'" alt="'+it.name+'">';
+    return '<img src="'+it.img+'" alt="'+it.name+'" onerror="this.outerHTML=makeArt(\''+it.cat+'\',\''+escSvg(it.name)+'\',\'Slot #'+(it.slot||'')+'\')">';
   }
   return it.art||makeArt(it.cat,it.name,it.firm||"Sialkot Global Mart");
 }
 
 function renderLogos(){
-  var content=D.logoUrl
-    ? '<img src="'+D.logoUrl+'" alt="Sialkot Global Mart Logo" onerror="this.outerHTML=EMBLEM_SVG">'
-    : EMBLEM_SVG;
+  var src=D.logoUrl&&D.logoUrl.trim()?D.logoUrl.trim():"./logo.jpg";
+  var content='<img src="'+src+'" alt="Sialkot Global Mart Logo" onerror="this.outerHTML=EMBLEM_SVG">';
   $("splashLogoBox").innerHTML=content;
   $("headerLogoBox").innerHTML=content;
   $("bannerLogoBox").innerHTML=content;
@@ -641,7 +694,7 @@ function renderLogos(){
 
 function loadState(){
   try{
-    var raw=localStorage.getItem("skm_openfolders_v9");
+    var raw=localStorage.getItem("skm_100slots_v10");
     if(raw){
       var p=JSON.parse(raw);
       if(p.wa)D.wa=cleanWa(p.wa);
@@ -650,10 +703,12 @@ function loadState(){
       if(p.payText)D.payText=p.payText;
       if(Array.isArray(p.pending))D.pending=p.pending;
       if(Array.isArray(p.items)&&p.items.length){
-        D.items=p.items.map(function(x){
+        D.items=p.items.map(function(x,i){
           return Object.assign({
-            desc:"ایکسپورٹ معیار کی آئٹم، مکمل تفصیل اور واضح ٹوٹل ریٹ۔",
-            art:makeArt(x.cat||"sports",x.name||"Item",x.firm||"Sialkot Export")
+            slot:i+1,
+            price:"",
+            desc:"مکمل تفصیل اور کوالٹی۔",
+            art:makeArt(x.cat||"hosiery",x.name||"Item","Slot #"+(x.slot||(i+1)))
           },x,{wa:cleanWa(x.wa||D.wa)});
         });
       }
@@ -665,7 +720,7 @@ function loadState(){
 
 function saveState(){
   try{
-    localStorage.setItem("skm_openfolders_v9",JSON.stringify({
+    localStorage.setItem("skm_100slots_v10",JSON.stringify({
       wa:D.wa,pin:D.pin,logoUrl:D.logoUrl,payText:D.payText,pending:D.pending,items:D.items,lang:S.lang,folder:S.folder
     }));
   }catch(e){}
@@ -715,22 +770,23 @@ function renderFolders(){
   fg.innerHTML="";
 
   D.folders.forEach(function(f){
-    var fItems=D.items.filter(function(x){return x.cat===f.id;});
+    var slots=getFolderSlots(f.id);
+    var filledCount=slots.filter(function(s){return s.filled;}).length;
     var thumbsHtml="";
     for(var i=0;i<3;i++){
-      var sample=fItems[i];
-      thumbsHtml+='<div class="folder-thumb">'+(sample?renderVisual(sample):makeArt(f.id,f.en,"Folder"))+'</div>';
+      var sample=slots[i].item;
+      thumbsHtml+='<div class="folder-thumb">'+renderVisual(sample)+'</div>';
     }
     var card=document.createElement("div");
     card.className="folder-card"+(S.folder===f.id?" on":"");
     card.innerHTML=
       '<div class="folder-head">'+
         '<b style="font-size:13px;color:var(--a2)">📁 '+(f[S.lang]||f.ur)+'</b>'+
-        '<span class="folder-badge">'+fItems.length+' چیزیں</span>'+
+        '<span class="folder-badge">'+filledCount+'/100 خانے</span>'+
       '</div>'+
       '<div style="font-size:11px;color:var(--mu);line-height:1.4">'+f.note+'</div>'+
       '<div class="folder-thumbs">'+thumbsHtml+'</div>'+
-      '<div style="font-size:11px;color:var(--a2);font-weight:700;margin-top:2px">فولڈر کھولیں ←</div>';
+      '<div style="font-size:11px;color:var(--a2);font-weight:700;margin-top:2px">100 خانوں والا فولڈر کھولیں ←</div>';
     card.onclick=function(){
       S.folder=f.id;
       S.showFolders=false;
@@ -747,43 +803,49 @@ function renderInsideFolder(){
   var g=$("itemGrid");
   g.innerHTML="";
   var fObj=D.folders.find(function(x){return x.id===S.folder;})||D.folders[0];
-  var list=D.items.filter(function(x){return x.cat===fObj.id;});
+  var slots=getFolderSlots(fObj.id);
+  var filledCount=slots.filter(function(s){return s.filled;}).length;
 
-  $("insideTitle").textContent="📁 کھلا فولڈر: "+(fObj[S.lang]||fObj.ur)+" ("+fObj.en+")";
-  $("insideMeta").textContent=list.length+" آئٹمز موجود • تصویر پر دبا کر بڑا دیکھیں یا ریٹ لگائیں";
+  $("insideTitle").textContent="📁 کھلا فولڈر: "+(fObj[S.lang]||fObj.ur)+" (100 خانے)";
+  $("insideMeta").textContent=filledCount+" بھرے ہوئے • "+(100-filledCount)+" خالی خانے • تصویر دیکھیں، تفصیل یا ریٹ لگائیں";
   $("showAllFoldersBtn").textContent=S.showFolders?"فولڈرز چھپائیں":"← سب فولڈرز";
 
-  if(!list.length){
-    g.innerHTML='<div style="font-size:12px;color:var(--mu);padding:8px">اس فولڈر میں ابھی کوئی آئٹم نہیں ہے۔ "+ نئی چیز و تصویر" بٹن سے ڈالیں۔</div>';
-    return;
-  }
-
-  list.forEach(function(it){
-    var realIdx=D.items.findIndex(function(x){return x.id===it.id;});
-    var isOn=S.picked.has(it.id);
+  slots.forEach(function(sl){
+    var it=sl.item;
+    var isOn=sl.filled&&S.picked.has(it.id);
     var card=document.createElement("div");
-    card.className="ic"+(isOn?" on":"");
+    card.className="ic"+(isOn?" on":"")+(sl.filled?"":" empty-slot");
+    var priceHtml=it.price
+      ? '<div class="ic-price">'+it.price+'</div>'
+      : '<div class="ic-price" style="font-size:11px;color:var(--mu)">ریٹ اختیاری / درج نہیں</div>';
+
     card.innerHTML=
-      '<div class="ic-pic" data-openpic="'+realIdx+'">'+
+      '<div class="ic-pic" data-openpic="'+sl.slot+'">'+
+        '<span class="slot-num">خانہ #'+sl.slot+'</span>'+
         renderVisual(it)+
         '<span class="ic-zoom">🔍 تصویر دیکھیں</span>'+
       '</div>'+
-      '<div class="ic-b" data-pick="'+it.id+'">'+
+      '<div class="ic-b" data-pick="'+sl.slot+'">'+
         '<div class="ic-top"><b style="font-size:13px">'+it.name+'</b><span class="k">✓</span></div>'+
-        '<div class="ic-price">'+it.price+'</div>'+
+        priceHtml+
         '<div class="ic-desc">'+(it.desc||"")+'</div>'+
         (it.firm?'<div class="ic-firm">'+it.firm+'</div>':'')+
       '</div>'+
       '<div class="ic-tools">'+
-        '<button type="button" data-chgimg="'+realIdx+'" class="bt ba" style="flex:1;padding:5px 6px;font-size:11px">🖼️ تصویر بدلیں</button>'+
-        '<button type="button" data-chgprice="'+realIdx+'" class="bt br" style="flex:1;padding:5px 6px;font-size:11px">💲 ریٹ لگائیں</button>'+
+        '<button type="button" data-chgimg="'+sl.slot+'" class="bt ba" style="flex:1;padding:5px 6px;font-size:11px">🖼️ تصویر</button>'+
+        '<button type="button" data-chgdesc="'+sl.slot+'" class="bt bd" style="flex:1;padding:5px 6px;font-size:11px">📝 تفصیل</button>'+
+        '<button type="button" data-chgprice="'+sl.slot+'" class="bt br" style="padding:5px 7px;font-size:11px">💲 ریٹ</button>'+
       '</div>';
 
     card.querySelector("[data-openpic]").onclick=function(){
-      openLightbox(realIdx);
+      openLightbox(sl.slot);
     };
 
     card.querySelector("[data-pick]").onclick=function(){
+      if(!sl.filled){
+        editSlotDetails(sl.slot);
+        return;
+      }
       if(S.picked.has(it.id))S.picked.delete(it.id);
       else S.picked.add(it.id);
       $("selBadge").textContent=S.picked.size+" "+(T[S.lang]||T.ur).sel;
@@ -792,19 +854,25 @@ function renderInsideFolder(){
     };
 
     card.querySelector("[data-chgimg]").onclick=function(){
-      S.imgTargetIdx=realIdx;
+      S.imgTargetSlotKey=fObj.id+"::"+sl.slot;
       $("cardImgPicker").value="";
       $("cardImgPicker").click();
     };
 
+    card.querySelector("[data-chgdesc]").onclick=function(){
+      editSlotDetails(sl.slot);
+    };
+
     card.querySelector("[data-chgprice]").onclick=function(){
-      var np=prompt(it.name+" کا نیا ریٹ لگائیں:",it.price);
-      if(np&&np.trim()){
+      ensureItemInSlot(sl.slot);
+      var realIdx=findSlotItemIndex(fObj.id,sl.slot);
+      var np=prompt("خانہ #"+sl.slot+" ("+D.items[realIdx].name+") کا ریٹ لگائیں (یا خالی چھوڑیں):",D.items[realIdx].price||"");
+      if(np!==null){
         D.items[realIdx].price=np.trim();
         saveState();
         renderInsideFolder();
         updateMsg();
-        toast("ریٹ لگ گیا: "+np.trim(),0);
+        toast("ریٹ محفوظ ہو گیا",0);
       }
     };
 
@@ -812,67 +880,123 @@ function renderInsideFolder(){
   });
 }
 
-function openLightbox(realIdx){
-  var it=D.items[realIdx];
-  if(!it)return;
-  var fObj=D.folders.find(function(x){return x.id===it.cat;})||{ur:it.cat};
-  S.lbIdx=realIdx;
-  $("lbTitle").textContent=it.name;
+function findSlotItemIndex(catId,slotNum){
+  return D.items.findIndex(function(x){return x.cat===catId&&Number(x.slot)===Number(slotNum);});
+}
+
+function ensureItemInSlot(slotNum){
+  var catId=S.folder;
+  var idx=findSlotItemIndex(catId,slotNum);
+  if(idx!==-1)return idx;
+  var fObj=D.folders.find(function(x){return x.id===catId;})||D.folders[0];
+  D.items.push({
+    id:"sl_"+catId+"_"+slotNum+"_"+Date.now(),
+    cat:catId,
+    slot:Number(slotNum),
+    firm:D.wa,
+    wa:D.wa,
+    name:(fObj[S.lang]||fObj.ur)+" آئٹم #"+slotNum,
+    price:"",
+    desc:"مکمل تفصیل، کوالٹی اور سائز۔",
+    img:"",
+    art:makeArt(catId,"Slot #"+slotNum,fObj.en)
+  });
+  return findSlotItemIndex(catId,slotNum);
+}
+
+function editSlotDetails(slotNum){
+  var idx=ensureItemInSlot(slotNum);
+  var it=D.items[idx];
+  var nn=prompt("خانہ #"+slotNum+" کا نام / سوٹ / آئٹم لکھیں:",it.name);
+  if(nn!==null&&nn.trim())it.name=nn.trim();
+  var nd=prompt("مکمل تفصیل / کوالٹی / بیلٹ یا سوٹ کی تفصیل لکھیں:",it.desc||"");
+  if(nd!==null)it.desc=nd.trim();
+  if(!it.img)it.art=makeArt(it.cat,it.name,"Slot #"+slotNum);
+  saveState();
+  renderFolders();
+  renderInsideFolder();
+  updateMsg();
+  toast("خانہ #"+slotNum+" کی تفصیل محفوظ ہو گئی",0);
+}
+
+function openLightbox(slotNum){
+  var slots=getFolderSlots(S.folder);
+  var sl=slots.find(function(x){return Number(x.slot)===Number(slotNum);});
+  if(!sl)return;
+  var it=sl.item;
+  var fObj=D.folders.find(function(x){return x.id===S.folder;})||{ur:S.folder};
+  S.lbSlotKey=S.folder+"::"+slotNum;
+  $("lbTitle").textContent="خانہ #"+slotNum+" — "+it.name;
   $("lbStage").innerHTML=renderVisual(it);
-  $("lbFolderTag").textContent="📁 "+(fObj[S.lang]||fObj.ur);
-  $("lbPrice").textContent=it.price;
+  $("lbFolderTag").textContent="📁 "+(fObj[S.lang]||fObj.ur)+" • خانہ #"+slotNum;
+  $("lbPrice").textContent=it.price||"ریٹ آپشنل";
   $("lbDesc").textContent=it.desc||"";
-  $("lbPickBtn").textContent=S.picked.has(it.id)?"✓ منتخب ہے":"✓ آرڈر میں شامل کریں";
+  $("lbPickBtn").textContent=!sl.filled?"✏️ تفصیل بھریں":(S.picked.has(it.id)?"✓ منتخب ہے":"✓ آرڈر میں شامل کریں");
   $("picModal").classList.remove("h");
 }
 
 $("closePicModal").onclick=function(){$("picModal").classList.add("h");};
 
 $("lbChangePicBtn").onclick=function(){
-  if(S.lbIdx===null)return;
-  S.imgTargetIdx=S.lbIdx;
+  if(!S.lbSlotKey)return;
+  S.imgTargetSlotKey=S.lbSlotKey;
   $("cardImgPicker").value="";
   $("cardImgPicker").click();
 };
 
 $("lbChangeRateBtn").onclick=function(){
-  if(S.lbIdx===null)return;
-  var it=D.items[S.lbIdx];
-  var np=prompt(it.name+" کا نیا ریٹ لگائیں:",it.price);
-  if(np&&np.trim()){
+  if(!S.lbSlotKey)return;
+  var parts=S.lbSlotKey.split("::");
+  var slotNum=Number(parts[1]);
+  var idx=ensureItemInSlot(slotNum);
+  var it=D.items[idx];
+  var np=prompt(it.name+" کا ریٹ لگائیں (یا خالی چھوڑیں):",it.price||"");
+  if(np!==null){
     it.price=np.trim();
     saveState();
     renderInsideFolder();
     updateMsg();
-    openLightbox(S.lbIdx);
+    openLightbox(slotNum);
     toast("ریٹ اپڈیٹ ہو گیا",0);
   }
 };
 
 $("lbPickBtn").onclick=function(){
-  if(S.lbIdx===null)return;
-  var it=D.items[S.lbIdx];
+  if(!S.lbSlotKey)return;
+  var parts=S.lbSlotKey.split("::");
+  var slotNum=Number(parts[1]);
+  var idx=findSlotItemIndex(S.folder,slotNum);
+  if(idx===-1){
+    $("picModal").classList.add("h");
+    editSlotDetails(slotNum);
+    return;
+  }
+  var it=D.items[idx];
   if(S.picked.has(it.id))S.picked.delete(it.id);
   else S.picked.add(it.id);
   $("selBadge").textContent=S.picked.size+" "+(T[S.lang]||T.ur).sel;
   renderInsideFolder();
   updateMsg();
-  openLightbox(S.lbIdx);
+  openLightbox(slotNum);
 };
 
 $("cardImgPicker").onchange=function(){
   var file=this.files&&this.files[0];
-  var idx=S.imgTargetIdx;
-  if(!file||idx===null||!D.items[idx])return;
+  if(!file||!S.imgTargetSlotKey)return;
+  var parts=S.imgTargetSlotKey.split("::");
+  var catId=parts[0];
+  var slotNum=Number(parts[1]);
+  S.folder=catId;
+  var idx=ensureItemInSlot(slotNum);
   var rd=new FileReader();
   rd.onload=function(){
     D.items[idx].img=rd.result;
-    S.imgTargetIdx=null;
+    S.imgTargetSlotKey=null;
     saveState();
     renderFolders();
     renderInsideFolder();
-    if(!$("picModal").classList.contains("h"))openLightbox(idx);
-    toast("نئی تصویر لگ گئی",0);
+    if(!$("picModal").classList.contains("h"))openLightbox(slotNum);
+    toast("خانہ #"+slotNum+" کی تصویر لگ گئی",0);
   };
   rd.readAsDataURL(file);
 };
@@ -908,7 +1032,9 @@ function getGroupsByWa(){
 
 function buildMsgForGroup(grp){
   var list=grp?grp.items:D.items.filter(function(x){return S.picked.has(x.id);});
-  var lines=list.length?list.map(function(x){return "• "+x.name+" ("+x.price+")";}).join("\n"):"• ---";
+  var lines=list.length?list.map(function(x){
+    return "• "+x.name+(x.price?" ("+x.price+")":" (Rate on inquiry)");
+  }).join("\n"):"• ---";
   return "Order Code: "+S.orderCode+
     (grp&&grp.firm?"\nSeller / Firm: "+grp.firm:"")+
     "\nItems:\n"+lines+
@@ -994,7 +1120,23 @@ $("toggleExpForm").onclick=function(){
   $("expFormBox").classList.toggle("h");
 };
 
-function readFileData(file,cb){
+function readFilesData(files,cb){
+  var arr=Array.prototype.slice.call(files||[]);
+  if(!arr.length)return cb([]);
+  var out=[];
+  var done=0;
+  arr.forEach(function(f,i){
+    var rd=new FileReader();
+    rd.onload=function(){
+      out[i]=rd.result||"";
+      done++;
+      if(done===arr.length)cb(out.filter(Boolean));
+    };
+    rd.readAsDataURL(f);
+  });
+}
+
+function readSingleFile(file,cb){
   if(!file)return cb("");
   var rd=new FileReader();
   rd.onload=function(){cb(rd.result||"");};
@@ -1009,19 +1151,20 @@ $("sendExpReq").onclick=function(){
   var prod=$("expProd").value.trim();
   var price=$("expPrice").value.trim();
   var desc=$("expDesc").value.trim();
-  var imgF=$("expImgFile").files[0];
+  var imgFiles=$("expImgFile").files;
   var imgU=$("expImgUrl").value.trim();
   var proofF=$("expProofFile").files[0];
 
-  if(!firm||!waRaw||!prod||!price||!desc){
-    return toast("فرم نام، واٹس ایپ نمبر، پروڈکٹ، ریٹ اور تفصیل درج کریں",1);
+  if(!firm||!waRaw||!prod||!desc){
+    return toast("فرم نام، واٹس ایپ نمبر، پروڈکٹ اور تفصیل درج کریں",1);
   }
   if(!proofF){
     return toast("پیمنٹ پروف / رسید کی تصویر لازمی لگائیں",1);
   }
 
-  readFileData(imgF,function(imgData){
-    readFileData(proofF,function(proofData){
+  readFilesData(imgFiles,function(imgsList){
+    readSingleFile(proofF,function(proofData){
+      var finalImgs=imgsList.length?imgsList:(imgU?[imgU]:[]);
       D.pending.unshift({
         id:"req_"+Date.now(),
         firm:firm,
@@ -1030,7 +1173,8 @@ $("sendExpReq").onclick=function(){
         name:prod,
         price:price,
         desc:desc,
-        img:imgData||imgU||"",
+        imgs:finalImgs,
+        img:finalImgs[0]||"",
         art:makeArt(cat,prod,firm),
         proofImg:proofData,
         proofVisible:false
@@ -1045,7 +1189,7 @@ $("sendExpReq").onclick=function(){
       $("expProofFile").value="";
       $("expDesc").value="";
       $("expFormBox").classList.add("h");
-      toast("درخواست اور پروف ایڈمن پینل میں محفوظ ہو گئی۔",0);
+      toast("مکمل تفصیل، تصاویر اور پروف محفوظ ہو گئے۔",0);
     });
   });
 };
@@ -1058,15 +1202,16 @@ function renderPending(){
     return;
   }
   D.pending.forEach(function(req,idx){
+    var picCount=(req.imgs&&req.imgs.length)?req.imgs.length:(req.img?1:0);
     var box=document.createElement("div");
     box.className="adm-item";
     box.innerHTML=
-      '<div><b>'+req.firm+'</b> — '+req.name+' ('+req.price+')</div>'+
-      '<div style="font-size:11px;color:var(--mu)">Folder: '+req.cat+' | Seller WA: '+req.wa+'</div>'+
+      '<div><b>'+req.firm+'</b> — '+req.name+(req.price?' ('+req.price+')':' (ریٹ آپشنل)')+'</div>'+
+      '<div style="font-size:11px;color:var(--mu)">Folder: '+req.cat+' | WA: '+req.wa+' | تصاویر: '+picCount+'</div>'+
       '<div style="font-size:11px;color:var(--mu);margin-top:2px">'+req.desc+'</div>'+
       '<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">'+
         '<button type="button" data-showproof="'+idx+'" class="bt ba">🖼️ پیمنٹ پروف تصویر</button>'+
-        '<button type="button" data-app="'+idx+'" class="bt bg">✓ اپروو اور لائیو کریں</button>'+
+        '<button type="button" data-app="'+idx+'" class="bt bg">✓ اپروو اور خانے میں ڈالیں</button>'+
         '<button type="button" data-rej="'+idx+'" class="bt bd" style="color:#f87171">✕ مسترد</button>'+
       '</div>'+
       (req.proofVisible&&req.proofImg?'<img src="'+req.proofImg+'" alt="Payment Proof" class="proof-img">':'');
@@ -1086,25 +1231,34 @@ function renderPending(){
       var i=Number(btn.getAttribute("data-app"));
       var req=D.pending.splice(i,1)[0];
       if(req){
-        D.items.unshift({
-          id:"live_"+Date.now(),
-          cat:req.cat,
-          firm:req.firm,
-          wa:cleanWa(req.wa),
-          name:req.name,
-          price:req.price,
-          desc:req.desc,
-          img:req.img||"",
-          art:req.art||makeArt(req.cat,req.name,req.firm)
+        var listImgs=(req.imgs&&req.imgs.length)?req.imgs:[req.img||""];
+        listImgs.forEach(function(pic,pIdx){
+          var slots=getFolderSlots(req.cat);
+          var freeSlot=slots.find(function(s){return !s.filled;});
+          var sNum=freeSlot?freeSlot.slot:1;
+          var labelName=listImgs.length>1?req.name+" (تصویر "+(pIdx+1)+")":req.name;
+          D.items.push({
+            id:"live_"+Date.now()+"_"+pIdx,
+            cat:req.cat,
+            slot:sNum,
+            firm:req.firm,
+            wa:cleanWa(req.wa),
+            name:labelName,
+            price:req.price||"",
+            desc:req.desc,
+            img:pic||"",
+            art:makeArt(req.cat,labelName,req.firm)
+          });
         });
         S.folder=req.cat;
+        S.showFolders=false;
         saveState();
         renderPending();
         renderAdminItems();
         renderFolders();
         renderInsideFolder();
         updateMsg();
-        toast("آئٹم اپروو ہو کر لائیو شامل ہو گئی!",0);
+        toast("درخواست اپروو ہو کر فولڈر کے خانوں میں شامل ہو گئی!",0);
       }
     };
   });
@@ -1127,10 +1281,10 @@ function renderAdminItems(){
     var row=document.createElement("div");
     row.className="adm-item";
     row.innerHTML=
-      '<div class="r"><b>'+it.name+'</b><button type="button" data-del="'+idx+'" class="bt bd" style="padding:3px 7px;color:#f87171">✕</button></div>'+
+      '<div class="r"><b>'+it.name+' (خانہ #'+(it.slot||"-")+')</b><button type="button" data-del="'+idx+'" class="bt bd" style="padding:3px 7px;color:#f87171">✕</button></div>'+
       '<div style="font-size:11px;color:var(--mu);margin-top:2px">Folder: '+it.cat+' | '+(it.desc||"")+'</div>'+
       '<div style="display:flex;gap:6px;margin-top:6px">'+
-        '<input type="text" dir="ltr" class="f" style="margin:0;padding:5px 8px" value="'+it.price+'" data-pr="'+idx+'">'+
+        '<input type="text" dir="ltr" class="f" style="margin:0;padding:5px 8px" value="'+(it.price||"")+'" placeholder="ریٹ (اختیاری)" data-pr="'+idx+'">'+
         '<button type="button" data-savepr="'+idx+'" class="bt br" style="padding:5px 9px">ریٹ اپڈیٹ</button>'+
       '</div>'+
       '<div style="display:flex;gap:6px;margin-top:6px;align-items:center">'+
@@ -1144,7 +1298,7 @@ function renderAdminItems(){
     btn.onclick=function(){
       var i=Number(btn.getAttribute("data-savepr"));
       var inp=wrap.querySelector('[data-pr="'+i+'"]');
-      if(inp&&inp.value.trim()){
+      if(inp){
         D.items[i].price=inp.value.trim();
         saveState();renderFolders();renderInsideFolder();updateMsg();
         toast("ریٹ اپڈیٹ ہو گیا",0);
@@ -1177,7 +1331,7 @@ function renderAdminItems(){
       var rem=D.items.splice(i,1)[0];
       if(rem)S.picked.delete(rem.id);
       saveState();renderAdminItems();renderFolders();renderInsideFolder();updateMsg();
-      toast("آئٹم ڈیلیٹ ہو گئی",0);
+      toast("خانہ خالی کر دیا گیا",0);
     };
   });
 }
@@ -1217,7 +1371,7 @@ $("pinForm").onsubmit=function(e){
     $("admPanel").classList.remove("h");
     $("newPinInput").value="";
     $("admWa").value=D.wa;
-    $("admLogoUrl").value=D.logoUrl||"";
+    $("admLogoUrl").value=D.logoUrl||"./logo.jpg";
     $("admPayText").value=D.payText;
     renderPending();
     renderAdminItems();
@@ -1229,7 +1383,7 @@ $("saveCfgBtn").onclick=function(){
   if(np)D.pin=np;
   var w=cleanWa($("admWa").value.trim());
   if(w)D.wa=w;
-  D.logoUrl=$("admLogoUrl").value.trim();
+  D.logoUrl=$("admLogoUrl").value.trim()||"./logo.jpg";
   if($("admPayText").value.trim())D.payText=$("admPayText").value.trim();
   $("newPinInput").value="";
   saveState();renderLogos();applyLang();updateMsg();
@@ -1244,19 +1398,23 @@ $("addBulkBtn").onclick=function(){
   rawLines.forEach(function(line,idx){
     var parts=line.split("|");
     var nm=(parts[0]||"").trim();
-    var pr=(parts[1]||"$50").trim();
-    var ds=(parts[2]||"ایکسپورٹ معیار کی آئٹم، واضح ٹوٹل ریٹ کے ساتھ۔").trim();
+    var pr=(parts[1]||"").trim();
+    var ds=(parts[2]||"مکمل تفصیل اور کوالٹی۔").trim();
     if(nm){
-      D.items.unshift({
+      var slots=getFolderSlots(cat);
+      var freeSlot=slots.find(function(s){return !s.filled;});
+      var sNum=freeSlot?freeSlot.slot:((idx%100)+1);
+      D.items.push({
         id:"blk_"+Date.now()+"_"+idx,
         cat:cat,
+        slot:sNum,
         firm:"Sialkot Export",
         wa:D.wa,
         name:nm,
         price:pr,
         desc:ds,
         img:"",
-        art:makeArt(cat,nm,"Sialkot Export")
+        art:makeArt(cat,nm,"Slot #"+sNum)
       });
       added++;
     }
@@ -1266,7 +1424,7 @@ $("addBulkBtn").onclick=function(){
   S.folder=cat;
   S.showFolders=false;
   saveState();renderAdminItems();renderFolders();renderInsideFolder();updateMsg();
-  toast(added+" نئی آئٹمز فولڈر میں شامل ہو گئیں!",0);
+  toast(added+" نئے خانے فولڈر میں بھر گئے!",0);
 };
 
 function pushNewItem(imgSrc){
@@ -1275,29 +1433,38 @@ function pushNewItem(imgSrc){
   var ds=$("newDesc").value.trim();
   var fm=$("newFirm").value.trim();
   var cat=$("newCat").value;
-  if(!nm||!pr)return toast("نام اور ٹوٹل ریٹ درج کریں",1);
-  var descFinal=ds||"ایکسپورٹ معیار کی آئٹم، واضح ٹوٹل ریٹ کے ساتھ۔";
-  D.items.unshift({
+  var reqSlot=Number($("newSlot").value);
+  if(!nm)return toast("چیز / سوٹ / آئٹم کا نام درج کریں",1);
+  var slots=getFolderSlots(cat);
+  var sNum=(reqSlot>=1&&reqSlot<=100)?reqSlot:((slots.find(function(s){return !s.filled;})||{slot:1}).slot);
+  var existingIdx=findSlotItemIndex(cat,sNum);
+  var descFinal=ds||"مکمل تفصیل، کوالٹی اور سائز۔";
+  var obj={
     id:"it_"+Date.now(),
     cat:cat,
+    slot:sNum,
     firm:fm||"Sialkot Export",
     wa:D.wa,
     name:nm,
     price:pr,
     desc:descFinal,
     img:imgSrc||"",
-    art:makeArt(cat,nm,fm||"Sialkot Export")
-  });
+    art:makeArt(cat,nm,"Slot #"+sNum)
+  };
+  if(existingIdx!==-1)D.items[existingIdx]=obj;
+  else D.items.push(obj);
+
   $("newName").value="";
   $("newPrice").value="";
   $("newDesc").value="";
   $("newFirm").value="";
+  $("newSlot").value="";
   $("newImgUrl").value="";
   $("newImgFile").value="";
   S.folder=cat;
   S.showFolders=false;
   saveState();renderAdminItems();renderFolders();renderInsideFolder();updateMsg();
-  toast("نئی چیز فولڈر میں شامل ہو گئی",0);
+  toast("خانہ #"+sNum+" محفوظ ہو گیا",0);
 }
 
 $("addItemBtn").onclick=function(){
@@ -1317,7 +1484,7 @@ $("dlHtmlBtn").onclick=function(){
   var blob=new Blob([html],{type:"text/html;charset=utf-8"});
   var a=document.createElement("a");
   a.href=URL.createObjectURL(blob);
-  a.download="sialkot-global-mart-folders.html";
+  a.download="sialkot-global-mart-100slots.html";
   document.body.appendChild(a);a.click();document.body.removeChild(a);
   setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
 };
